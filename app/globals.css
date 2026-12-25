@@ -164,6 +164,7 @@ article .reason { border-top: 1.5px solid var(--line); padding-top: 12px; margin
   .pond-count { flex-basis: 100%; }
   .review header .note { text-align: left; }
   .after header { flex-wrap: wrap; }
+  .after header .note { white-space: normal; }
   .lane { overflow-x: auto; }
   .track { min-width: 1000px; }
   .months { display: none; }

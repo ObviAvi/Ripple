@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import examples from '../data/examples.json';
 import accuracy from '../data/accuracy.json';
 import type { Plan } from '../lib/plan';
@@ -33,6 +33,7 @@ export default function Page() {
   const [approved, setApproved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  useEffect(() => { scrollTo(0, 0); }, [step]);
   const store = STORES[storeId];
   const plan = result?.plan;
   const name = plan?.gone.join(' and ') ?? '';
