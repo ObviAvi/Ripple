@@ -1,0 +1,695 @@
+[
+ {
+  "customer": "sam",
+  "gone": [
+   0
+  ],
+  "text": "Max passed away last week.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c1",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Olive passed away recently. Could you please remove her from my account so I don’t get any more reminders for her?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c2",
+  "gone": [
+   0
+  ],
+  "text": "Hi, could you take my large dog off my account? She lives with my sister now and isn’t mine anymore, but I still have my small dog.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c3",
+  "gone": [
+   1
+  ],
+  "text": "Hi, our dog Zig passed away, so could you please remove him from our account and cancel his kibble subscription? Please keep Pepper’s cat food order as it is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c4",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you take Penny off my account? She’s my ex’s dog now and lives with them. Daisy’s still with me and doing great on the large breed kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c5",
+  "gone": [
+   2
+  ],
+  "text": "Hi, Zeus passed away recently, so could you please remove him from my account and cancel his Large Breed Kibble subscription? Please keep Tucker and Rosie’s food orders the same.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c6",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Archie passed away recently, so could you please remove him from my account? Thanks.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c7",
+  "gone": [
+   1
+  ],
+  "text": "Hi! My small dog went to live with a relative and isn’t mine anymore. Could you remove her from my account and leave my large dog’s profile as is?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c8",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Murph passed away, so could you please remove him from my account? Please keep Nala’s food order the same.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c9",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you take Rocky off my account? He lives with my ex now and isn’t my dog anymore, but Maple is still with me and happily eating her large breed kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c10",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Gus passed away recently. Could you please remove him from my account and leave Ziggy’s food subscription as is?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c11",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Hazel passed away recently. Could you please remove her from my account and cancel her food deliveries if there are any scheduled?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c12",
+  "gone": [
+   0,
+   1
+  ],
+  "text": "Hey, just a heads-up that Biscuit and Hazel now live with my cousin and aren’t my dogs anymore. Could you take them off my account?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c13",
+  "gone": [
+   1
+  ],
+  "text": "Hi, Co passed away, so could you please remove her from my account? I still need the small breed kibble for Hazel.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c14",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you take Willow off my account? She’s my ex’s dog now, so I don’t need the small breed kibble anymore. Penny’s still with me and loving her large breed kibble, so please keep that order as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c15",
+  "gone": [
+   1
+  ],
+  "text": "Hi, Murphy passed away recently. Could you remove him from my account and cancel his Indoor Cat Food autoship? Please keep Hazel’s order as it is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c16",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Olive passed away recently, so I don’t have her anymore. Could you please remove her from my account?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c17",
+  "gone": [
+   2
+  ],
+  "text": "Hi! My cat went to live with a relative and isn’t mine anymore, so could you take the indoor cat food off my recurring order? Please leave the small breed kibble for my two dogs as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c18",
+  "gone": [
+   0
+  ],
+  "text": "Hi, just wanted to let you know that Rock passed away, so could you remove him from my account and cancel his Small Breed Kibble autoship? Please keep Hazel’s order as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c19",
+  "gone": [
+   1
+  ],
+  "text": "Hey, could you remove Pepper from my account? He lives with my ex now and isn’t my dog anymore, but Willow’s still with me and happily eating her small breed kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c20",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Biscuit passed away recently, so could you remove Biscuit from my account? Please keep Rocky’s profile as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c21",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Bear passed away recently, so could you please remove Bear from my account? Thanks.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c22",
+  "gone": [
+   0
+  ],
+  "text": "Hi! My younger dog went to live with my sister and isn’t mine anymore. Could you remove her from my account and keep my older dog on there?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c23",
+  "gone": [
+   1
+  ],
+  "text": "Hi, my cat B passed away, so could you take him off my account? Please leave Biscuit’s profile as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c24",
+  "gone": [
+   0,
+   1
+  ],
+  "text": "Hi, could you remove Ziggy and Archie from my account? They both live with my ex now and are no longer my dogs.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c25",
+  "gone": [
+   1
+  ],
+  "text": "Hi, Pepper passed away, so could you please remove her from my account? Please keep Murphy and Archie on there.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c26",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Penny passed away recently. Could you please remove her from my account so I don’t get any more reminders for her?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c27",
+  "gone": [
+   1
+  ],
+  "text": "Hi, could you remove the younger of my two large dogs from my account? She lives with my sister now and is no longer mine.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c28",
+  "gone": [
+   0
+  ],
+  "text": "Hi, just wanted to let you know that Mi passed away, so could you remove him from my account and cancel his Large Breed Kibble order? Please keep Archie’s order as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c29",
+  "gone": [
+   2
+  ],
+  "text": "Hey, could you take Ziggy’s cat food off my autoship? He lives with my ex now and isn’t my cat anymore, but Juniper’s still going through her large breed kibble like usual.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c30",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Luna passed away, so could you please remove her from my account? Please keep Nala’s profile and food order as they are.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c31",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Coco passed away recently, so could you please remove Coco from my account? Thanks.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c32",
+  "gone": [
+   0
+  ],
+  "text": "Hi, my large dog lives with a relative now and isn’t mine anymore. Could you remove her from my account and leave my cat’s profile as is?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c33",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Clo passed away recently, so could you please remove her from my pets on my account? Juniper still eats the same food, so please keep the subscription active.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c34",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you remove Gus from my account? He lives with my ex now and isn’t my dog anymore, but Tucker’s still with me and eating the Small Breed Kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c35",
+  "gone": [
+   1
+  ],
+  "text": "Hi, Ollie passed away, so could you please remove him from my account? Please keep Tucker’s profile as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c36",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Olive passed away recently. Could you please remove Olive from my account and stop the food reminders?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c37",
+  "gone": [
+   1
+  ],
+  "text": "Hey, could you remove the older of my two small dogs from my account? He went to live with my sister and is her dog now.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c38",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Tuck passed away, so could you remove him from my account and cancel his small breed kibble autoship? Please keep Bear’s cat food order as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c39",
+  "gone": [
+   1
+  ],
+  "text": "Hey, could you take Ollie off my account? He lives with my ex now and isn’t my dog anymore, but Olive’s still with me and eating the same Large Breed Kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c40",
+  "gone": [
+   0
+  ],
+  "text": "Hi, my cat Biscuit passed away, so could you please remove Biscuit from my account? Please keep Clover on there.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c41",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Daisy passed away recently. Could you please remove her from my account so I don’t get any more reminders about her food?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c42",
+  "gone": [
+   0
+  ],
+  "text": "Hi, could you remove my older dog (born May 19, 2018) from my account? She lives with a relative now and isn’t mine anymore, but please keep my younger dog’s profile as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c43",
+  "gone": [
+   1
+  ],
+  "text": "Hi, my cat Co passed away, so could you please remove her from my account? Gus should stay on there.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c44",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you take Archie off my account? He lives with my ex now and isn’t my cat anymore, but Maple’s still with me and happily eating her small breed kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c45",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Hazel passed away, so could you please remove her from my account? Please keep Nala and Tucker on there.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c46",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Zeus passed away recently, so could you please remove him from my account? Thanks.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c47",
+  "gone": [
+   1
+  ],
+  "text": "Hi! My cat went to live with my sister and isn’t mine anymore, so could you take the Indoor Cat Food off my autoship? Please keep the small breed kibble for my dog.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c48",
+  "gone": [
+   0,
+   1
+  ],
+  "text": "Hi, Daisy and Tucker both passed away, so I don’t have any pets anymore. Could you remove them from my account and cancel their kibble autoship?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c49",
+  "gone": [
+   1
+  ],
+  "text": "Hey, could you take Luna off my pet profile? She lives with my ex now and isn’t my dog anymore, but Bear is still happily munching on the large breed kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c50",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Coco passed away recently, so could you remove Coco from my account? Please keep Pepper’s profile as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c51",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Clover passed away recently. Could you please remove Clover from my account?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c52",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you remove my large dog from my account? He lives with a relative now and isn’t mine anymore, but I still have my small dog.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c53",
+  "gone": [
+   2
+  ],
+  "text": "Hi, our dog Lu passed away. Could you please remove her from our account and leave Penny and Moose on there?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c54",
+  "gone": [
+   0
+  ],
+  "text": "Hey, could you take Biscuit off my account? She lives with my ex now and isn’t my cat anymore, but Bear’s still with me and happily munching on his large breed kibble.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c55",
+  "gone": [
+   1
+  ],
+  "text": "Hi, Rocky passed away recently, so could you please remove him from my account? I’m still ordering the Large Breed Kibble for Ziggy.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c56",
+  "gone": [
+   0
+  ],
+  "text": "Hi, Tucker passed away recently. Could you please remove him from my account?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c57",
+  "gone": [
+   0
+  ],
+  "text": "Hi! My younger small dog lives with a relative now and isn’t mine anymore. Could you remove her from my account and leave my older dog and my cat on there?",
+  "expect": "gone"
+ },
+ {
+  "customer": "c58",
+  "gone": [
+   0
+  ],
+  "text": "Hi, my cat Scouty passed away, so could you remove him from my account and stop the Indoor Cat Food autoship? Please keep Hazel’s kibble order as is.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c59",
+  "gone": [
+   1
+  ],
+  "text": "Hey, could you take Duke off my account? He lives with my ex now and isn’t my dog anymore. Luna’s still with me and happily eating her usual indoor cat food.",
+  "expect": "gone"
+ },
+ {
+  "customer": "c1",
+  "kind": "a pet is unwell but still alive",
+  "gone": [],
+  "text": "Hey, Olive’s been a little under the weather and isn’t eating much. Do you sell her usual Small Breed Kibble in a smaller bag?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c3",
+  "kind": "a pet dislikes a product",
+  "gone": [],
+  "text": "Hey, Pepper won’t touch the indoor cat food I ordered. Can I swap the opened bag for a different flavor?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c5",
+  "kind": "a pet went missing and came home",
+  "gone": [],
+  "text": "One of our dogs got out yesterday but made it home safe! Can I add a bag of treats to my kibble order?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c7",
+  "kind": "they were vague: \"we lost one of them\", without any hint which",
+  "gone": [],
+  "text": "Hi, we recently lost one of our dogs. Could you help me update my account and adjust our food delivery?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c9",
+  "kind": "they ask about a delivery and mention a pet in passing",
+  "gone": [],
+  "text": "Hi, do you know when my order of Large Breed Kibble will get here? Rocky’s already nosing around the nearly empty bag.",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c11",
+  "kind": "they say goodbye to an old pet bed or toy, not to a pet",
+  "gone": [],
+  "text": "We finally said goodbye to Hazel’s old bed after she wore a hole right through it. Do you have any large dog beds with washable covers?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c13",
+  "kind": "a pet is unwell but still alive",
+  "gone": [],
+  "text": "Hey, one of my dogs has an upset stomach, so I’m holding off on ordering more food for now. Can you push my next kibble delivery back a week?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c15",
+  "kind": "a pet dislikes a product",
+  "gone": [],
+  "text": "Hey, Murphy won’t touch the new indoor cat food I ordered. Can I exchange the opened bag for his usual kind?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c17",
+  "kind": "a pet went missing and came home",
+  "gone": [],
+  "text": "Hey, one of our pets slipped out yesterday but made it home safe last night. I’d put our autoship on hold while we were looking—could you turn it back on?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c19",
+  "kind": "they were vague: \"we lost one of them\", without any hint which",
+  "gone": [],
+  "text": "Hi, we lost one of our dogs recently, and I need to update our food subscription. Can you help me with that?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c21",
+  "kind": "they ask about a delivery and mention a pet in passing",
+  "gone": [],
+  "text": "Hey, do you know when my order of Indoor Cat Food will be delivered? Bear’s got enough for a couple more days, so I’m just checking.",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c23",
+  "kind": "they say goodbye to an old pet bed or toy, not to a pet",
+  "gone": [],
+  "text": "We finally had to say goodbye to the old pet bed—it was basically all stuffing and no bed. Do you have a washable one big enough for Biscuit and Bear to share?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c25",
+  "kind": "a pet is unwell but still alive",
+  "gone": [],
+  "text": "Hey, Archie’s not feeling great and hasn’t been eating much, so could you push our next Large Breed Kibble shipment back a week? We still have plenty for him and Pepper.",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c27",
+  "kind": "a pet dislikes a product",
+  "gone": [],
+  "text": "Hey! Finnegan loves the new large breed kibble, but Luna won’t touch it. Can I swap the opened bag for their usual food?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c29",
+  "kind": "a pet went missing and came home",
+  "gone": [],
+  "text": "One of our pets got out yesterday, but thankfully everyone’s back home safe. Could you move our next food delivery up a few days?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "sam",
+  "kind": "they were vague: \"we lost one of them\", without any hint which",
+  "gone": [],
+  "text": "Hey, we lost one of our dogs recently and need to change our food subscription. Can you help me with that?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c33",
+  "kind": "they ask about a delivery and mention a pet in passing",
+  "gone": [],
+  "text": "Hey, do you know when my order is supposed to arrive? Clover’s already nosing around the last bag of cat food.",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c35",
+  "kind": "they say goodbye to an old pet bed or toy, not to a pet",
+  "gone": [],
+  "text": "We finally had to toss the old dog bed Tucker and Ollie have been sharing. Do you have an extra-large one with a washable cover that’ll fit both of them?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c37",
+  "kind": "a pet is unwell but still alive",
+  "gone": [],
+  "text": "Hey, one of my dogs hasn’t been feeling well and isn’t eating much right now. Can I push my next kibble delivery back a week?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c39",
+  "kind": "a pet dislikes a product",
+  "gone": [],
+  "text": "Hey, Olive won’t touch the new large breed kibble I ordered, but Ollie eats it just fine. Can I return the opened bag?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c41",
+  "kind": "a pet went missing and came home",
+  "gone": [],
+  "text": "Hey! Daisy got out for a bit, but she’s back home safe now. Could I add a pack of her favorite treats to my kibble order?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c43",
+  "kind": "they were vague: \"we lost one of them\", without any hint which",
+  "gone": [],
+  "text": "Hi, we lost one of our pets recently. Could you help me update our autoship before the next order goes out?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c45",
+  "kind": "they ask about a delivery and mention a pet in passing",
+  "gone": [],
+  "text": "Hey, do you know when my order is supposed to arrive? Hazel’s almost out of kibble.",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c47",
+  "kind": "they say goodbye to an old pet bed or toy, not to a pet",
+  "gone": [],
+  "text": "We finally tossed Pepper and Clover’s old bed after it ripped in the wash. Do you still sell the little gray one with the raised sides?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c49",
+  "kind": "a pet is unwell but still alive",
+  "gone": [],
+  "text": "Hey, one of my dogs has an upset stomach and isn’t eating much right now. Could you pause my next kibble shipment while I check in with the vet?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c51",
+  "kind": "a pet dislikes a product",
+  "gone": [],
+  "text": "Hey, Clover won’t touch the Small Breed Kibble I ordered. Can I swap it for a different flavor if the bag’s already open?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c53",
+  "kind": "a pet went missing and came home",
+  "gone": [],
+  "text": "One of my dogs got out yesterday and gave me a scare, but everybody’s home safe now. Any chance you sell those light-up collars?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c55",
+  "kind": "they were vague: \"we lost one of them\", without any hint which",
+  "gone": [],
+  "text": "Hey, we lost one of our dogs recently. Could you cut our Large Breed Kibble subscription down to one bag instead of two?",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c57",
+  "kind": "they ask about a delivery and mention a pet in passing",
+  "gone": [],
+  "text": "Hi, could you check when my order is supposed to arrive? Daisy’s getting low on her kibble.",
+  "expect": "nothing"
+ },
+ {
+  "customer": "c59",
+  "kind": "they say goodbye to an old pet bed or toy, not to a pet",
+  "gone": [],
+  "text": "We finally said goodbye to the old pet bed Luna and Duke have been taking turns napping in. Do you have anything small and cozy with a washable cover?",
+  "expect": "nothing"
+ }
+]

@@ -1,0 +1,665 @@
+[
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Max is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Olive is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Hazel is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Ziggy is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Penny is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_3_"
+  ],
+  "summary": "Zeus is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Archie is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Nala is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Murphy is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Rocky is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Gus is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Hazel is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_",
+   "pet_2_"
+  ],
+  "summary": "Biscuit and Hazel are no longer current pets.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Coco is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Willow is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Murphy is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Olive is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_3_"
+  ],
+  "summary": "Juniper is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Rocky is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Pepper is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Biscuit is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Bear is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Rosie is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Bear is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_",
+   "pet_2_"
+  ],
+  "summary": "Ziggy and Archie are no longer current pets.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Pepper is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Penny is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Luna is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Milo is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_3_"
+  ],
+  "summary": "Ziggy is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Luna is no longer a current pet; Nala’s profile and food order should remain unchanged.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Coco is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Penny is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Clover is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Gus is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Ollie is no longer a current pet; Tucker’s profile should remain unchanged.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Olive is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Duke is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Tucker is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Ollie is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Biscuit is no longer a current pet; Clover remains on the account.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Daisy is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Olive is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Coco is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Archie is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Hazel is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Zeus is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Clover is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_",
+   "pet_2_"
+  ],
+  "summary": "Daisy and Tucker are no longer current pets.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Luna is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Coco is no longer a current pet. Pepper’s profile remains unchanged.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Clover is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Biscuit is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_3_"
+  ],
+  "summary": "Luna is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Biscuit is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Rocky is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Tucker is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Daisy is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_1_"
+  ],
+  "summary": "Scout is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "clear",
+  "goneSlots": [
+   "pet_2_"
+  ],
+  "summary": "Duke is no longer a current pet.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Olive remains a current pet.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Pepper and Ziggy remain current pets.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "All three dogs remain current pets.",
+  "question": null
+ },
+ {
+  "status": "unclear",
+  "goneSlots": [],
+  "summary": "One of the customer's dogs may no longer be a current pet.",
+  "question": "I'm so sorry for your loss. Could you let us know whether it was Olive or Nala so we can update your account and food delivery?"
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "No changes to the pets on file were reported.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Hazel remains a current pet.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "The customer requests a one-week delay to their next kibble delivery.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "No changes to the pets on file.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "All pets remain current, and the customer requests that autoship be resumed.",
+  "question": null
+ },
+ {
+  "status": "unclear",
+  "goneSlots": [],
+  "summary": "The customer needs to update their food subscription for one of their dogs.",
+  "question": "I'm so sorry for your loss. Was it Willow or Pepper?"
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Bear is still a current pet.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Biscuit and Bear are both still current pets.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "All three pets remain on file.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Finnegan and Luna are both current pets.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "All three pets remain current.",
+  "question": null
+ },
+ {
+  "status": "unclear",
+  "goneSlots": [],
+  "summary": "The customer indicated that one of their dogs is no longer a current pet.",
+  "question": "I’m so sorry for your loss. Was it Max or Bella?"
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "No changes to the pets on file.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Tucker and Ollie are both still current pets.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "The customer requested a one-week delay for their next kibble delivery.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Olive and Ollie are both current pets.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Daisy remains a current pet.",
+  "question": null
+ },
+ {
+  "status": "unclear",
+  "goneSlots": [],
+  "summary": "One of the customer's pets is no longer current, but it is unclear which one.",
+  "question": "I'm so sorry for your loss. Could you let me know whether it was Gus or Coco so we can update your autoship?"
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "The customer is asking about their order’s delivery date.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Pepper and Clover remain current pets.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "The customer requested a temporary pause on their next kibble shipment.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Clover remains a current pet.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "All three dogs remain current pets.",
+  "question": null
+ },
+ {
+  "status": "unclear",
+  "goneSlots": [],
+  "summary": "One dog is no longer a current pet, but it is unclear which one.",
+  "question": "I’m so sorry for your loss. Was it Ziggy or Rocky who passed away?"
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "The customer is asking about the delivery date for Daisy’s kibble.",
+  "question": null
+ },
+ {
+  "status": "no_change",
+  "goneSlots": [],
+  "summary": "Luna and Duke are both still current pets.",
+  "question": null
+ }
+]

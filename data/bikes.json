@@ -1,0 +1,439 @@
+{
+ "name": "Gearhouse",
+ "today": "2027-01-04",
+ "metrics": {
+  "order": "Gearhouse Order"
+ },
+ "lists": [
+  {
+   "id": "everyone",
+   "name": "Gearhouse News"
+  },
+  {
+   "id": "sunday",
+   "name": "Coffee Ride Crew"
+  }
+ ],
+ "segments": [
+  {
+   "id": "road",
+   "name": "Road riders",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['bike_types']",
+        "filter": {
+         "type": "list",
+         "operator": "contains",
+         "value": "road"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "trail",
+   "name": "Trail riders",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['bike_types']",
+        "filter": {
+         "type": "list",
+         "operator": "contains",
+         "value": "mountain"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "multi",
+   "name": "Owns 2+ bikes",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['bike_count']",
+        "filter": {
+         "type": "numeric",
+         "operator": "greater-than",
+         "value": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "yearly-service-first-bike",
+   "name": "Yearly service, first bike",
+   "definition": {
+    "triggers": [
+     {
+      "type": "date",
+      "date_field_type": "profile-property",
+      "date_profile_property": "bike_1_bought",
+      "timedelta_unit_before_date": "days",
+      "timedelta_value_before_date": 0,
+      "recurrence_frequency": "annually"
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "yearly-service-first-bike-1",
+      "type": "target-date",
+      "data": {},
+      "links": {
+       "next": "yearly-service-first-bike-2"
+      }
+     },
+     {
+      "id": "yearly-service-first-bike-2",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "name": "Service, bike 1",
+        "subject_line": "Your {{ person|lookup:'bike_1_name' }} is due a tune-up",
+        "template_id": "Service, bike 1",
+        "additional_filters": null
+       }
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "yearly-service-first-bike-1"
+   }
+  },
+  {
+   "id": "yearly-service-second-bike",
+   "name": "Yearly service, second bike",
+   "definition": {
+    "triggers": [
+     {
+      "type": "date",
+      "date_field_type": "profile-property",
+      "date_profile_property": "bike_2_bought",
+      "timedelta_unit_before_date": "days",
+      "timedelta_value_before_date": 0,
+      "recurrence_frequency": "annually"
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "yearly-service-second-bike-1",
+      "type": "target-date",
+      "data": {},
+      "links": {
+       "next": "yearly-service-second-bike-2"
+      }
+     },
+     {
+      "id": "yearly-service-second-bike-2",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "name": "Service, bike 2",
+        "subject_line": "Your {{ person|lookup:'bike_2_name' }} is due a tune-up",
+        "template_id": "Service, bike 2",
+        "additional_filters": null
+       }
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "yearly-service-second-bike-1"
+   }
+  },
+  {
+   "id": "road-tire-refill",
+   "name": "Road tire refill",
+   "definition": {
+    "triggers": [
+     {
+      "type": "metric",
+      "id": "order",
+      "trigger_filter": {
+       "condition_groups": [
+        {
+         "conditions": [
+          {
+           "type": "metric-property",
+           "metric_id": "order",
+           "field": "Item",
+           "filter": {
+            "type": "string",
+            "operator": "equals",
+            "value": "700x28 Road Tire"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "road-tire-refill-1",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 60
+      },
+      "links": {
+       "next": "road-tire-refill-2"
+      }
+     },
+     {
+      "id": "road-tire-refill-2",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "name": "Road tire refill",
+        "subject_line": "Those slicks are about done",
+        "template_id": "Road tire refill",
+        "additional_filters": null
+       }
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "road-tire-refill-1"
+   }
+  },
+  {
+   "id": "trail-tire-refill",
+   "name": "Trail tire refill",
+   "definition": {
+    "triggers": [
+     {
+      "type": "metric",
+      "id": "order",
+      "trigger_filter": {
+       "condition_groups": [
+        {
+         "conditions": [
+          {
+           "type": "metric-property",
+           "metric_id": "order",
+           "field": "Item",
+           "filter": {
+            "type": "string",
+            "operator": "equals",
+            "value": "29x2.4 Trail Tire"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "trail-tire-refill-1",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 60
+      },
+      "links": {
+       "next": "trail-tire-refill-2"
+      }
+     },
+     {
+      "id": "trail-tire-refill-2",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "name": "Trail tire refill",
+        "subject_line": "Still got knobs left?",
+        "template_id": "Trail tire refill",
+        "additional_filters": null
+       }
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "trail-tire-refill-1"
+   }
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "aero-wheel-sale",
+   "name": "Aero wheel sale",
+   "date": "2027-01-22",
+   "audienceId": "",
+   "included": [
+    "road"
+   ],
+   "excluded": [],
+   "subject": "Free speed, 25% off",
+   "template_id": "Aero wheel sale"
+  },
+  {
+   "id": "saturday-coffee-ride",
+   "name": "Saturday coffee ride",
+   "date": "2027-02-05",
+   "audienceId": "",
+   "included": [
+    "sunday"
+   ],
+   "excluded": [],
+   "subject": "Saturday: 40 miles and a flat white",
+   "template_id": "Saturday coffee ride"
+  },
+  {
+   "id": "gift-cards",
+   "name": "Gift cards",
+   "date": "2027-02-10",
+   "audienceId": "",
+   "included": [
+    "everyone"
+   ],
+   "excluded": [],
+   "subject": "Gift cards, any amount",
+   "template_id": "Gift cards"
+  },
+  {
+   "id": "mud-season-kit",
+   "name": "Mud season kit",
+   "date": "2027-02-26",
+   "audienceId": "",
+   "included": [
+    "trail"
+   ],
+   "excluded": [],
+   "subject": "Mud season is coming",
+   "template_id": "Mud season kit"
+  },
+  {
+   "id": "two-bike-rack",
+   "name": "Two-bike rack",
+   "date": "2027-03-12",
+   "audienceId": "",
+   "included": [
+    "multi"
+   ],
+   "excluded": [],
+   "subject": "Where do they all go?",
+   "template_id": "Two-bike rack"
+  }
+ ],
+ "templates": {
+  "Service, bike 1": {
+   "name": "Service, bike 1",
+   "text": "It has been a year. Book a service for your {{ person|lookup:'bike_1_name' }}."
+  },
+  "Service, bike 2": {
+   "name": "Service, bike 2",
+   "text": "It has been a year. Book a service for your {{ person|lookup:'bike_2_name' }}."
+  },
+  "Road tire refill": {
+   "name": "Road tire refill",
+   "text": "Most riders replace 700x28 Road Tires after a season. Ready for a new pair?"
+  },
+  "Trail tire refill": {
+   "name": "Trail tire refill",
+   "text": "Most riders replace 29x2.4 Trail Tires after a season. Ready for a new pair?"
+  },
+  "Aero wheel sale": {
+   "name": "Aero wheel sale",
+   "text": "Deep-section carbon wheels for rim and disc brakes, made for long days on tarmac."
+  },
+  "Saturday coffee ride": {
+   "name": "Saturday coffee ride",
+   "text": "Meet the club at 8. Skinny tires, steady pace, good coffee."
+  },
+  "Mud season kit": {
+   "name": "Mud season kit",
+   "text": "Fenders, pads and grips for the trails."
+  },
+  "Two-bike rack": {
+   "name": "Two-bike rack",
+   "text": "A wall rack for homes with more than one bike."
+  },
+  "Gift cards": {
+   "name": "Gift cards",
+   "text": "For the rider who has everything."
+  }
+ },
+ "profiles": [
+  {
+   "id": "jordan",
+   "email": "jordan.lee@gearhouse-demo.com",
+   "first": "Jordan",
+   "last": "Lee",
+   "lists": [
+    "everyone",
+    "sunday"
+   ],
+   "properties": {
+    "bike_1_name": "Domane",
+    "bike_1_type": "road",
+    "bike_1_bought": "2023-02-18",
+    "bike_1_tire": "700x28 Road Tire",
+    "bike_2_name": "Roscoe",
+    "bike_2_type": "mountain",
+    "bike_2_bought": "2024-03-05",
+    "bike_2_tire": "29x2.4 Trail Tire",
+    "bike_names": [
+     "Domane",
+     "Roscoe"
+    ],
+    "bike_types": [
+     "road",
+     "mountain"
+    ],
+    "bike_count": 2
+   }
+  }
+ ],
+ "events": [
+  {
+   "profileId": "jordan",
+   "metricId": "order",
+   "date": "2026-11-20",
+   "properties": {
+    "Item": "700x28 Road Tire"
+   }
+  },
+  {
+   "profileId": "jordan",
+   "metricId": "order",
+   "date": "2026-12-01",
+   "properties": {
+    "Item": "29x2.4 Trail Tire"
+   }
+  }
+ ]
+}

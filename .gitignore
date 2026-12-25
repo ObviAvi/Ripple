@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+plan.md
+ripple.md
+*.log
+.DS_Store
+video-script.md
+*.tsbuildinfo
+UI-inspo.png
+.github/modernize/

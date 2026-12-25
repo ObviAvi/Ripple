@@ -1,0 +1,160 @@
+{
+ "noun": "bike",
+ "slots": [
+  "bike_1_",
+  "bike_2_"
+ ],
+ "derived": [
+  {
+   "property": "bike_names",
+   "rule": "list",
+   "field": "name",
+   "years": null
+  },
+  {
+   "property": "bike_types",
+   "rule": "list",
+   "field": "type",
+   "years": null
+  },
+  {
+   "property": "bike_count",
+   "rule": "count",
+   "field": null,
+   "years": null
+  }
+ ],
+ "messages": [
+  {
+   "message": "Service, bike 1",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": "bike_1_",
+   "eventProperty": null,
+   "why": "The first bike is due for its annual service."
+  },
+  {
+   "message": "Service, bike 2",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": "bike_2_",
+   "eventProperty": null,
+   "why": "The second bike is due for its annual service."
+  },
+  {
+   "message": "Road tire refill",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "tire",
+     "op": "equals",
+     "value": "700x28 Road Tire"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A bike still uses 700x28 Road Tires."
+  },
+  {
+   "message": "Trail tire refill",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "tire",
+     "op": "equals",
+     "value": "29x2.4 Trail Tire"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A bike still uses 29x2.4 Trail Tires."
+  },
+  {
+   "message": "Aero wheel sale",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "road"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A road bike could benefit from aerodynamic wheels."
+  },
+  {
+   "message": "Saturday coffee ride",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "road"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "The skinny-tire group ride assumes a road bike."
+  },
+  {
+   "message": "Gift cards",
+   "needsThing": false,
+   "needs": [],
+   "minCount": 0,
+   "slot": null,
+   "eventProperty": null,
+   "why": "Anyone can buy a gift card for a rider."
+  },
+  {
+   "message": "Mud season kit",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "mountain"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A mountain bike needs gear for muddy trails."
+  },
+  {
+   "message": "Two-bike rack",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 2,
+   "slot": null,
+   "eventProperty": null,
+   "why": "At least two bikes need storage."
+  }
+ ],
+ "lists": [
+  {
+   "list": "Gearhouse News",
+   "needsThing": false,
+   "needs": [],
+   "why": "General store news and gifts do not require bike ownership."
+  },
+  {
+   "list": "Coffee Ride Crew",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "road"
+    }
+   ],
+   "why": "The club organizes skinny-tire road rides."
+  }
+ ]
+}

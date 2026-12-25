@@ -1,0 +1,304 @@
+{
+ "noun": "pet",
+ "slots": [
+  "pet_1_",
+  "pet_2_",
+  "pet_3_"
+ ],
+ "derived": [
+  {
+   "property": "pet_names",
+   "rule": "list",
+   "field": "name",
+   "years": null
+  },
+  {
+   "property": "dog_sizes",
+   "rule": "list",
+   "field": "size",
+   "years": null
+  },
+  {
+   "property": "pet_types",
+   "rule": "list",
+   "field": "type",
+   "years": null
+  },
+  {
+   "property": "foods",
+   "rule": "list",
+   "field": "food",
+   "years": null
+  },
+  {
+   "property": "pet_count",
+   "rule": "count",
+   "field": null,
+   "years": null
+  },
+  {
+   "property": "has_senior_pet",
+   "rule": "any_older_than_years",
+   "field": "birthday",
+   "years": 8
+  }
+ ],
+ "messages": [
+  {
+   "message": "Birthday, pet 1",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": "pet_1_",
+   "eventProperty": null,
+   "why": "The first pet has a birthday coming up."
+  },
+  {
+   "message": "Birthday, pet 2",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": "pet_2_",
+   "eventProperty": null,
+   "why": "The second pet has a birthday coming up."
+  },
+  {
+   "message": "Birthday, pet 3",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": "pet_3_",
+   "eventProperty": null,
+   "why": "The third pet has a birthday coming up."
+  },
+  {
+   "message": "Small breed refill 1",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "food",
+     "op": "equals",
+     "value": "Small Breed Kibble"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A pet still eats Small Breed Kibble."
+  },
+  {
+   "message": "Small breed refill 2",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "food",
+     "op": "equals",
+     "value": "Small Breed Kibble"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A pet still needs Small Breed Kibble refills."
+  },
+  {
+   "message": "Large breed refill 1",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "food",
+     "op": "equals",
+     "value": "Large Breed Kibble"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A pet still eats Large Breed Kibble."
+  },
+  {
+   "message": "Large breed refill 2",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "food",
+     "op": "equals",
+     "value": "Large Breed Kibble"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A pet still needs Large Breed Kibble refills."
+  },
+  {
+   "message": "Joint care 1",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": "Pet Name",
+   "why": "The pet named in the quiz needs joint care."
+  },
+  {
+   "message": "Joint care 2",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": "Pet Name",
+   "why": "The named pet is still following a joint care plan."
+  },
+  {
+   "message": "Cat food refill 1",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "food",
+     "op": "equals",
+     "value": "Indoor Cat Food"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "A pet still eats Indoor Cat Food."
+  },
+  {
+   "message": "Orthopedic bed sale",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "dog"
+    },
+    {
+     "field": "size",
+     "op": "equals",
+     "value": "large"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "There is a large dog that could use an XL bed."
+  },
+  {
+   "message": "Small dog sweaters",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "dog"
+    },
+    {
+     "field": "size",
+     "op": "equals",
+     "value": "small"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "There is a small dog that could wear these sweaters."
+  },
+  {
+   "message": "Big Dog Club meetup",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "dog"
+    },
+    {
+     "field": "size",
+     "op": "equals",
+     "value": "large"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "There is a large dog to bring to the meetup."
+  },
+  {
+   "message": "Loyalty points",
+   "needsThing": false,
+   "needs": [],
+   "minCount": 0,
+   "slot": null,
+   "eventProperty": null,
+   "why": "Double points apply to every order regardless of pet ownership."
+  },
+  {
+   "message": "Cat tree launch",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "cat"
+    }
+   ],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "There is a cat that could use a cat tree."
+  },
+  {
+   "message": "Two-pet bundle",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 2,
+   "slot": null,
+   "eventProperty": null,
+   "why": "The household has at least two pets."
+  },
+  {
+   "message": "Pack picks",
+   "needsThing": true,
+   "needs": [],
+   "minCount": 1,
+   "slot": null,
+   "eventProperty": null,
+   "why": "There is at least one pet to name in recommendations."
+  },
+  {
+   "message": "Free shipping",
+   "needsThing": false,
+   "needs": [],
+   "minCount": 0,
+   "slot": null,
+   "eventProperty": null,
+   "why": "Free shipping applies to any order regardless of pet ownership."
+  }
+ ],
+ "lists": [
+  {
+   "list": "Big Dog Club",
+   "needsThing": true,
+   "needs": [
+    {
+     "field": "type",
+     "op": "equals",
+     "value": "dog"
+    },
+    {
+     "field": "size",
+     "op": "equals",
+     "value": "large"
+    }
+   ],
+   "why": "Members are expected to have a large dog."
+  },
+  {
+   "list": "Pawprint Newsletter",
+   "needsThing": false,
+   "needs": [],
+   "why": "General promotions do not require owning a pet."
+  }
+ ]
+}

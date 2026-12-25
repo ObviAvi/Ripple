@@ -1,0 +1,32 @@
+{
+ "customers": 60,
+ "days": 90,
+ "wrongBefore": 243,
+ "rightBefore": 365,
+ "approaches": {
+  "Ripple": {
+   "stillSent": 0,
+   "lost": 6
+  },
+  "Search for the name": {
+   "stillSent": 182,
+   "lost": 0
+  },
+  "Block all marketing": {
+   "stillSent": 0,
+   "lost": 365
+  }
+ },
+ "messages": {
+  "clear": 60,
+  "understood": 60,
+  "tricky": 30,
+  "leftAlone": 30
+ },
+ "sam": {
+  "places": 21,
+  "found": 21,
+  "extra": [],
+  "byName": 5
+ }
+}

@@ -1,0 +1,4137 @@
+{
+ "name": "Pawprint",
+ "today": "2027-01-04",
+ "metrics": {
+  "UtQYHv": "Pawprint Order",
+  "WggSdY": "Joint Care Quiz"
+ },
+ "lists": [
+  {
+   "id": "TVtcsg",
+   "name": "Big Dog Club"
+  },
+  {
+   "id": "WkU8zn",
+   "name": "Pawprint Newsletter"
+  }
+ ],
+ "segments": [
+  {
+   "id": "R9ueM5",
+   "name": "Senior pet parents",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['has_senior_pet']",
+        "filter": {
+         "type": "boolean",
+         "operator": "equals",
+         "value": true
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "UNXg9r",
+   "name": "Cat owners",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['pet_types']",
+        "filter": {
+         "type": "list",
+         "operator": "contains",
+         "value": "cat"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "W4ZmnF",
+   "name": "Small dog owners",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['dog_sizes']",
+        "filter": {
+         "type": "list",
+         "operator": "contains",
+         "value": "small"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "XGaJcn",
+   "name": "Homes with 2+ pets",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['pet_count']",
+        "filter": {
+         "type": "numeric",
+         "operator": "greater-than",
+         "value": 1
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "Xj3sBV",
+   "name": "Large dog owners",
+   "definition": {
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "type": "profile-property",
+        "property": "properties['dog_sizes']",
+        "filter": {
+         "type": "list",
+         "operator": "contains",
+         "value": "large"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "RTJMVX",
+   "name": "Birthday, first pet",
+   "definition": {
+    "triggers": [
+     {
+      "type": "date",
+      "date_field_type": "profile-property",
+      "date_profile_property": "pet_1_birthday",
+      "timedelta_unit_before_date": "days",
+      "timedelta_value_before_date": 7,
+      "recurrence_frequency": "annually",
+      "timezone": "US/Eastern",
+      "trigger_time": "10:00:00",
+      "trigger_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday",
+       "saturday",
+       "sunday"
+      ],
+      "internal_metric_id": "VuAyWV"
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877245",
+      "type": "target-date",
+      "data": {
+       "timezone": "US/Eastern",
+       "target_time": "10:00:00",
+       "target_days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ]
+      },
+      "links": {
+       "next": "129877246"
+      }
+     },
+     {
+      "id": "129877246",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "{{ person|lookup:'pet_1_name' }}'s birthday is a week away",
+        "preview_text": "",
+        "template_id": "URzwki",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Birthday, pet 1",
+        "id": "T59CPP"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877245"
+   }
+  },
+  {
+   "id": "Rc6uXW",
+   "name": "Birthday, second pet",
+   "definition": {
+    "triggers": [
+     {
+      "type": "date",
+      "date_field_type": "profile-property",
+      "date_profile_property": "pet_2_birthday",
+      "timedelta_unit_before_date": "days",
+      "timedelta_value_before_date": 7,
+      "recurrence_frequency": "annually",
+      "timezone": "US/Eastern",
+      "trigger_time": "10:00:00",
+      "trigger_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday",
+       "saturday",
+       "sunday"
+      ],
+      "internal_metric_id": "SYwnur"
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877253",
+      "type": "target-date",
+      "data": {
+       "timezone": "US/Eastern",
+       "target_time": "10:00:00",
+       "target_days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ]
+      },
+      "links": {
+       "next": "129877254"
+      }
+     },
+     {
+      "id": "129877254",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "{{ person|lookup:'pet_2_name' }}'s birthday is a week away",
+        "preview_text": "",
+        "template_id": "RJuhfb",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Birthday, pet 2",
+        "id": "XJLYpf"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877253"
+   }
+  },
+  {
+   "id": "SPfRMD",
+   "name": "Birthday, third pet",
+   "definition": {
+    "triggers": [
+     {
+      "type": "date",
+      "date_field_type": "profile-property",
+      "date_profile_property": "pet_3_birthday",
+      "timedelta_unit_before_date": "days",
+      "timedelta_value_before_date": 7,
+      "recurrence_frequency": "annually",
+      "timezone": "US/Eastern",
+      "trigger_time": "10:00:00",
+      "trigger_days": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday",
+       "saturday",
+       "sunday"
+      ],
+      "internal_metric_id": "UBFKi8"
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877267",
+      "type": "target-date",
+      "data": {
+       "timezone": "US/Eastern",
+       "target_time": "10:00:00",
+       "target_days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+        "sunday"
+       ]
+      },
+      "links": {
+       "next": "129877273"
+      }
+     },
+     {
+      "id": "129877273",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "{{ person|lookup:'pet_3_name' }}'s birthday is a week away",
+        "preview_text": "",
+        "template_id": "WWvr5Q",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Birthday, pet 3",
+        "id": "Va5xzm"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877267"
+   }
+  },
+  {
+   "id": "UUbLxb",
+   "name": "Small breed food refill",
+   "definition": {
+    "triggers": [
+     {
+      "type": "metric",
+      "id": "UtQYHv",
+      "trigger_filter": {
+       "condition_groups": [
+        {
+         "conditions": [
+          {
+           "type": "metric-property",
+           "metric_id": "UtQYHv",
+           "field": "Item",
+           "filter": {
+            "type": "string",
+            "operator": "equals",
+            "value": "Small Breed Kibble"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877302",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 30,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877304"
+      }
+     },
+     {
+      "id": "129877304",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "Little bites, running low?",
+        "preview_text": "",
+        "template_id": "XS2uVw",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Small breed refill 1",
+        "id": "W5ABr3"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": "129877308"
+      }
+     },
+     {
+      "id": "129877308",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 30,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877309"
+      }
+     },
+     {
+      "id": "129877309",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "Your small breed refill is waiting",
+        "preview_text": "",
+        "template_id": "ReGKaP",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Small breed refill 2",
+        "id": "VszyNq"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877302"
+   }
+  },
+  {
+   "id": "V5shdX",
+   "name": "Large breed food refill",
+   "definition": {
+    "triggers": [
+     {
+      "type": "metric",
+      "id": "UtQYHv",
+      "trigger_filter": {
+       "condition_groups": [
+        {
+         "conditions": [
+          {
+           "type": "metric-property",
+           "metric_id": "UtQYHv",
+           "field": "Item",
+           "filter": {
+            "type": "string",
+            "operator": "equals",
+            "value": "Large Breed Kibble"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877282",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 30,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877285"
+      }
+     },
+     {
+      "id": "129877285",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "Running low on the big bag?",
+        "preview_text": "",
+        "template_id": "UsreBk",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Large breed refill 1",
+        "id": "SDZm6R"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": "129877288"
+      }
+     },
+     {
+      "id": "129877288",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 30,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877289"
+      }
+     },
+     {
+      "id": "129877289",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "That bowl must be empty by now",
+        "preview_text": "",
+        "template_id": "VBQ5vc",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Large breed refill 2",
+        "id": "S2Yiue"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877282"
+   }
+  },
+  {
+   "id": "VcFMLe",
+   "name": "Joint care program",
+   "definition": {
+    "triggers": [
+     {
+      "type": "metric",
+      "id": "WggSdY",
+      "trigger_filter": null
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877332",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 30,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877333"
+      }
+     },
+     {
+      "id": "129877333",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "A gentler walk for {{ event|lookup:'Pet Name' }}",
+        "preview_text": "",
+        "template_id": "Yawwaz",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Joint care 1",
+        "id": "Wn6CE6"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": "129877334"
+      }
+     },
+     {
+      "id": "129877334",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 30,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877335"
+      }
+     },
+     {
+      "id": "129877335",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "How is {{ event|lookup:'Pet Name' }} getting on?",
+        "preview_text": "",
+        "template_id": "VK5A3t",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Joint care 2",
+        "id": "SadP2v"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877332"
+   }
+  },
+  {
+   "id": "XanbXv",
+   "name": "Cat food refill",
+   "definition": {
+    "triggers": [
+     {
+      "type": "metric",
+      "id": "UtQYHv",
+      "trigger_filter": {
+       "condition_groups": [
+        {
+         "conditions": [
+          {
+           "type": "metric-property",
+           "metric_id": "UtQYHv",
+           "field": "Item",
+           "filter": {
+            "type": "string",
+            "operator": "equals",
+            "value": "Indoor Cat Food"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ],
+    "profile_filter": null,
+    "actions": [
+     {
+      "id": "129877318",
+      "type": "time-delay",
+      "data": {
+       "unit": "days",
+       "value": 45,
+       "secondary_value": null,
+       "timezone": "profile"
+      },
+      "links": {
+       "next": "129877319"
+      }
+     },
+     {
+      "id": "129877319",
+      "type": "send-email",
+      "data": {
+       "message": {
+        "from_email": "hello@pawprint-demo.com",
+        "from_label": "Pawprint",
+        "reply_to_email": null,
+        "cc_email": null,
+        "bcc_email": null,
+        "subject_line": "Your cat may have opinions about this",
+        "preview_text": "",
+        "template_id": "VUk6Jf",
+        "smart_sending_enabled": false,
+        "transactional": false,
+        "add_tracking_params": false,
+        "custom_tracking_params": null,
+        "additional_filters": null,
+        "name": "Cat food refill 1",
+        "id": "SjujHh"
+       },
+       "status": "draft"
+      },
+      "links": {
+       "next": null
+      }
+     }
+    ],
+    "entry_action_id": "129877318"
+   }
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "01MAGH82W1WVEA9CRFA4BHJG4E",
+   "name": "Orthopedic bed sale",
+   "date": "2027-01-20",
+   "audienceId": "01MAGH82XF5HB8ZERYR4W54Y8J",
+   "included": [
+    "Xj3sBV"
+   ],
+   "excluded": [],
+   "subject": "They take up the whole couch anyway",
+   "template_id": "S5AyF7"
+  },
+  {
+   "id": "01MAGH83N3JTEDEFCE2ZNQP2TQ",
+   "name": "Small dog sweaters",
+   "date": "2027-01-28",
+   "audienceId": "01MAGH83PN6DT1Y4NGFJDTC836",
+   "included": [
+    "W4ZmnF"
+   ],
+   "excluded": [],
+   "subject": "Tiny sweaters are back",
+   "template_id": "SBYkWk"
+  },
+  {
+   "id": "01MAGH84M1Y2V242AN6903Q8T8",
+   "name": "Big Dog Club meetup",
+   "date": "2027-02-04",
+   "audienceId": "01MAGH84N7VWTXW2CX1TD35KR0",
+   "included": [
+    "TVtcsg"
+   ],
+   "excluded": [],
+   "subject": "Saturday: the big dog meetup",
+   "template_id": "UWN2J4"
+  },
+  {
+   "id": "01MAGH85HAZFJPZ7KE5SQ6F164",
+   "name": "Loyalty points",
+   "date": "2027-02-12",
+   "audienceId": "01MAGH85JQ8F184JYMFDDPT5D6",
+   "included": [
+    "WkU8zn"
+   ],
+   "excluded": [],
+   "subject": "Your points are about to double",
+   "template_id": "W8cRBU"
+  },
+  {
+   "id": "01MAGH875H509CMPW7AG2VSFPR",
+   "name": "Cat tree launch",
+   "date": "2027-02-18",
+   "audienceId": "01MAGH8772KCFW6EAWCY2VS2DC",
+   "included": [
+    "UNXg9r"
+   ],
+   "excluded": [],
+   "subject": "A taller place to judge you from",
+   "template_id": "XhBGvL"
+  },
+  {
+   "id": "01MAGH885J3WP5E9T1ZRD9J11J",
+   "name": "Two-pet bundle",
+   "date": "2027-02-24",
+   "audienceId": "01MAGH886S3MTWC5FMBP8M1XCN",
+   "included": [
+    "XGaJcn"
+   ],
+   "excluded": [],
+   "subject": "Two pets, one discount",
+   "template_id": "USaLnE"
+  },
+  {
+   "id": "01MAGH8954Q0SZ71K0QB461P6E",
+   "name": "Pack picks",
+   "date": "2027-03-15",
+   "audienceId": "01MAGH896F49RC8KJ4JA0JGR60",
+   "included": [
+    "WkU8zn"
+   ],
+   "excluded": [],
+   "subject": "Spring picks for {{ person|lookup:'pet_names'|join:' and ' }}",
+   "template_id": "Uf9HL3"
+  },
+  {
+   "id": "01MAGH8AJ531VGJV10244JDS3Q",
+   "name": "Free shipping",
+   "date": "2027-03-26",
+   "audienceId": "01MAGH8AKF3K0YP61VDQPX4AX0",
+   "included": [
+    "WkU8zn"
+   ],
+   "excluded": [],
+   "subject": "Free shipping, no minimum",
+   "template_id": "TC8F9q"
+  }
+ ],
+ "templates": {
+  "URzwki": {
+   "name": "Birthday, pet 1",
+   "text": "Pawprint Someone's turning a year older {{ person|lookup:'pet_1_name' }} deserves a party. Pick out a cake, a toy and a party hat, and we'll have it there in time. Plan the party {% unsubscribe %}"
+  },
+  "RJuhfb": {
+   "name": "Birthday, pet 2",
+   "text": "Pawprint Someone's turning a year older {{ person|lookup:'pet_2_name' }} deserves a party. Pick out a cake, a toy and a party hat, and we'll have it there in time. Plan the party {% unsubscribe %}"
+  },
+  "WWvr5Q": {
+   "name": "Birthday, pet 3",
+   "text": "Pawprint Someone's turning a year older {{ person|lookup:'pet_3_name' }} deserves a party. Pick out a cake, a toy and a party hat, and we'll have it there in time. Plan the party {% unsubscribe %}"
+  },
+  "XS2uVw": {
+   "name": "Small breed refill 1",
+   "text": "Pawprint Time for another bag Your last bag of Small Breed Kibble should be nearly empty. Reorder today and it ships tomorrow. Reorder {% unsubscribe %}"
+  },
+  "ReGKaP": {
+   "name": "Small breed refill 2",
+   "text": "Pawprint Still need a refill? It has been two months since your last bag of Small Breed Kibble. Here is 10% off the next one. Reorder and save {% unsubscribe %}"
+  },
+  "UsreBk": {
+   "name": "Large breed refill 1",
+   "text": "Pawprint Time for another 40 lb bag Your last bag of Large Breed Kibble should be nearly empty. Reorder today and it ships tomorrow. Reorder {% unsubscribe %}"
+  },
+  "VBQ5vc": {
+   "name": "Large breed refill 2",
+   "text": "Pawprint Still need a refill? It has been two months since your last bag of Large Breed Kibble. Here is 10% off the next one. Reorder and save {% unsubscribe %}"
+  },
+  "Yawwaz": {
+   "name": "Joint care 1",
+   "text": "Pawprint Shorter walks, happier hips You told us {{ event|lookup:'Pet Name' }} is slowing down. Here are five easy stretches to try this week. See the stretches {% unsubscribe %}"
+  },
+  "VK5A3t": {
+   "name": "Joint care 2",
+   "text": "Pawprint One month in Most dogs move more easily by now. Tell us how {{ event|lookup:'Pet Name' }} is doing and we will adjust the plan. Update the plan {% unsubscribe %}"
+  },
+  "VUk6Jf": {
+   "name": "Cat food refill 1",
+   "text": "Pawprint Time for another bag Your last bag of Indoor Cat Food should be nearly empty. Reorder today and it ships tomorrow. Reorder {% unsubscribe %}"
+  },
+  "TC8F9q": {
+   "name": "Clone of Vpn4zb",
+   "text": "Pawprint Ships free until Sunday Any order, any size. Shop now {% unsubscribe %}"
+  },
+  "Uf9HL3": {
+   "name": "Clone of YrQ3iU",
+   "text": "Pawprint Fresh for spring We picked a few new things for {{ person|lookup:'pet_names'|join:' and ' }}. See the picks {% unsubscribe %}"
+  },
+  "USaLnE": {
+   "name": "Clone of T4ynMt",
+   "text": "Pawprint Bundles for busy homes Homes with more than one pet save 15% when they buy two of anything this week. Build a bundle {% unsubscribe %}"
+  },
+  "XhBGvL": {
+   "name": "Clone of Rg8vgY",
+   "text": "Pawprint Meet the new cat tree Six feet of perches, made for indoor cats. See the cat tree {% unsubscribe %}"
+  },
+  "W8cRBU": {
+   "name": "Clone of XNNYGh",
+   "text": "Pawprint Double points weekend Every order this weekend earns twice the points. Shop now {% unsubscribe %}"
+  },
+  "UWN2J4": {
+   "name": "Clone of VtZiUz",
+   "text": "Pawprint Bring your giant Off-leash hour at Riverside Park for club members and their dogs. Coffee for you, water bowls for them. Save a spot {% unsubscribe %}"
+  },
+  "SBYkWk": {
+   "name": "Clone of RT9xTB",
+   "text": "Pawprint Sizes XXS to S Our small dog knits sold out in two days last winter. They are back in four colors. Shop sweaters {% unsubscribe %}"
+  },
+  "S5AyF7": {
+   "name": "Clone of W72mxc",
+   "text": "Pawprint 30% off XL orthopedic beds Extra-deep foam, made for dogs over 60 lb. This week only. Shop XL beds {% unsubscribe %}"
+  }
+ },
+ "profiles": [
+  {
+   "id": "01MAGHNJ9J35Q2RQ0PG8ME0HPP",
+   "email": "sam.rivera@pawprint-demo.com",
+   "first": "Sam",
+   "last": "Rivera",
+   "properties": {
+    "pet_1_name": "Max",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2017-01-19",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Bella",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2021-03-08",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Max",
+     "Bella"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WT3QACJZPN4QJHAMM7",
+   "email": "abe.diaz@pawprint-demo.com",
+   "first": "Abe",
+   "last": "Diaz",
+   "properties": {
+    "pet_1_name": "Coco",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2021-02-28",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Pepper",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2019-08-19",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Coco",
+     "Pepper"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WN9DKDRF41FRPVWPF8",
+   "email": "amir.diaz@pawprint-demo.com",
+   "first": "Amir",
+   "last": "Diaz",
+   "properties": {
+    "pet_1_name": "Luna",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2014-10-13",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Nala",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2023-06-17",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Luna",
+     "Nala"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WZ492QAE5B2626RBWA",
+   "email": "anya.grant@pawprint-demo.com",
+   "first": "Anya",
+   "last": "Grant",
+   "properties": {
+    "pet_1_name": "Willow",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2024-03-12",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Pepper",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2022-01-25",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Willow",
+     "Pepper"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67MN6WJF42NQEZR11C7X",
+   "email": "ava.adler@pawprint-demo.com",
+   "first": "Ava",
+   "last": "Adler",
+   "properties": {
+    "pet_1_name": "Olive",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2022-08-15",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_names": [
+     "Olive"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": false,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VD9ZDAVRHA3QKKJZ6P",
+   "email": "ben.nash@pawprint-demo.com",
+   "first": "Ben",
+   "last": "Nash",
+   "properties": {
+    "pet_1_name": "Biscuit",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2018-12-18",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Clover",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2023-05-06",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Biscuit",
+     "Clover"
+    ],
+    "pet_types": [
+     "cat"
+    ],
+    "foods": [
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VW01FBQ0B9K84EKF1P",
+   "email": "beth.khan@pawprint-demo.com",
+   "first": "Beth",
+   "last": "Khan",
+   "properties": {
+    "pet_1_name": "Clover",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2019-05-11",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_names": [
+     "Clover"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TMQ6SKSQVTMBEASK0W",
+   "email": "clara.chen@pawprint-demo.com",
+   "first": "Clara",
+   "last": "Chen",
+   "properties": {
+    "pet_1_name": "Finnegan",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2015-06-20",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Luna",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2018-05-15",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Finnegan",
+     "Luna"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VX72J41JAMQTZ2BT4K",
+   "email": "cole.nash@pawprint-demo.com",
+   "first": "Cole",
+   "last": "Nash",
+   "properties": {
+    "pet_1_name": "Biscuit",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-03-20",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Rocky",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2024-04-20",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Biscuit",
+     "Rocky"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67V68C9ZKN20QTA80W49",
+   "email": "cruz.reyes@pawprint-demo.com",
+   "first": "Cruz",
+   "last": "Reyes",
+   "properties": {
+    "pet_1_name": "Biscuit",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2021-08-08",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Finnegan",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2014-10-14",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Biscuit",
+     "Finnegan"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67T6EHB96MNCDARQ037Y",
+   "email": "dana.shah@pawprint-demo.com",
+   "first": "Dana",
+   "last": "Shah",
+   "properties": {
+    "pet_1_name": "Tucker",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2017-11-08",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Ollie",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2022-07-10",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Tucker",
+     "Ollie"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TXC983D7PRQ0795H72",
+   "email": "dev.park@pawprint-demo.com",
+   "first": "Dev",
+   "last": "Park",
+   "properties": {
+    "pet_1_name": "Penny",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2014-10-11",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_names": [
+     "Penny"
+    ],
+    "pet_types": [
+     "cat"
+    ],
+    "foods": [
+     "Indoor Cat Food"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WT9VS9G1VDFZ1TF123",
+   "email": "dora.ellis@pawprint-demo.com",
+   "first": "Dora",
+   "last": "Ellis",
+   "properties": {
+    "pet_1_name": "Penny",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2014-09-23",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Moose",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2017-08-25",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Luna",
+    "pet_3_type": "dog",
+    "pet_3_size": "large",
+    "pet_3_birthday": "2023-12-25",
+    "pet_3_food": "Large Breed Kibble",
+    "pet_names": [
+     "Penny",
+     "Moose",
+     "Luna"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH6838RAT6E6Z4P50T1C80",
+   "email": "eli.park@pawprint-demo.com",
+   "first": "Eli",
+   "last": "Park",
+   "properties": {
+    "pet_1_name": "Archie",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2016-04-02",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_names": [
+     "Archie"
+    ],
+    "pet_types": [
+     "cat"
+    ],
+    "foods": [
+     "Indoor Cat Food"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67X3DPTZNSTHRK45PVEJ",
+   "email": "elsa.quinn@pawprint-demo.com",
+   "first": "Elsa",
+   "last": "Quinn",
+   "properties": {
+    "pet_1_name": "Juniper",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2013-04-10",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Rocky",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2017-09-02",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Ziggy",
+    "pet_3_type": "cat",
+    "pet_3_birthday": "2015-04-23",
+    "pet_3_food": "Indoor Cat Food",
+    "pet_names": [
+     "Juniper",
+     "Rocky",
+     "Ziggy"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67Y2QZF9JFPPDX1F0V5S",
+   "email": "evan.lopez@pawprint-demo.com",
+   "first": "Evan",
+   "last": "Lopez",
+   "properties": {
+    "pet_1_name": "Biscuit",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2022-05-06",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Bear",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2021-11-01",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Biscuit",
+     "Bear"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "cat",
+     "dog"
+    ],
+    "foods": [
+     "Indoor Cat Food",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67W5KD00YX0XMEMY7D62",
+   "email": "faye.ortiz@pawprint-demo.com",
+   "first": "Faye",
+   "last": "Ortiz",
+   "properties": {
+    "pet_1_name": "Gus",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-11-13",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Coco",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2019-11-04",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Gus",
+     "Coco"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH6819NY87Y3G9D1PXMXH9",
+   "email": "finn.hayes@pawprint-demo.com",
+   "first": "Finn",
+   "last": "Hayes",
+   "properties": {
+    "pet_1_name": "Rosie",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2016-06-14",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Rocky",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2013-06-26",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Rosie",
+     "Rocky"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TGMMJ9HZF65X8BDPWA",
+   "email": "gia.grant@pawprint-demo.com",
+   "first": "Gia",
+   "last": "Grant",
+   "properties": {
+    "pet_1_name": "Olive",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2018-07-08",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Ollie",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2023-02-12",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Olive",
+     "Ollie"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67V5NKPWM550QJ8MMMXW",
+   "email": "hana.shah@pawprint-demo.com",
+   "first": "Hana",
+   "last": "Shah",
+   "properties": {
+    "pet_1_name": "Ziggy",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2015-07-06",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Rocky",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2020-03-29",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Ziggy",
+     "Rocky"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TFHJ2HB17VZKF8NPJW",
+   "email": "hugo.brooks@pawprint-demo.com",
+   "first": "Hugo",
+   "last": "Brooks",
+   "properties": {
+    "pet_1_name": "Ziggy",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2020-05-31",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Archie",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2021-04-02",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Ziggy",
+     "Archie"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WHAZDRKFGG4XZ3PQF6",
+   "email": "ian.hayes@pawprint-demo.com",
+   "first": "Ian",
+   "last": "Hayes",
+   "properties": {
+    "pet_1_name": "Olive",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2018-05-19",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Louie",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2024-09-27",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Olive",
+     "Louie"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TD8WSD7W2XSWZGZY1E",
+   "email": "iris.ito@pawprint-demo.com",
+   "first": "Iris",
+   "last": "Ito",
+   "properties": {
+    "pet_1_name": "Murphy",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-12-23",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Pepper",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2017-05-07",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_3_name": "Archie",
+    "pet_3_type": "dog",
+    "pet_3_size": "large",
+    "pet_3_birthday": "2014-08-01",
+    "pet_3_food": "Large Breed Kibble",
+    "pet_names": [
+     "Murphy",
+     "Pepper",
+     "Archie"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TWNKJYY1JAJCTAKEFN",
+   "email": "ivy.chen@pawprint-demo.com",
+   "first": "Ivy",
+   "last": "Chen",
+   "properties": {
+    "pet_1_name": "Olive",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2021-05-07",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Nala",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2021-03-10",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Olive",
+     "Nala"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TYCTS43FHDRV91ZKWJ",
+   "email": "jada.ortiz@pawprint-demo.com",
+   "first": "Jada",
+   "last": "Ortiz",
+   "properties": {
+    "pet_1_name": "Biscuit",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2020-09-27",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Bear",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2016-10-02",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Biscuit",
+     "Bear"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH682T4KDA9Z3MHWQX66E1",
+   "email": "jay.ford@pawprint-demo.com",
+   "first": "Jay",
+   "last": "Ford",
+   "properties": {
+    "pet_1_name": "Tucker",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-12-20",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_names": [
+     "Tucker"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TFKH3PFFPSV5XCDMX4",
+   "email": "joan.khan@pawprint-demo.com",
+   "first": "Joan",
+   "last": "Khan",
+   "properties": {
+    "pet_1_name": "Coco",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2022-02-13",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_names": [
+     "Coco"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67XB9AS0Z6BHYKBPC3RA",
+   "email": "jude.diaz@pawprint-demo.com",
+   "first": "Jude",
+   "last": "Diaz",
+   "properties": {
+    "pet_1_name": "Gus",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2016-03-07",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Ziggy",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2016-05-03",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Gus",
+     "Ziggy"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67V4EADC42KXX58YBF46",
+   "email": "kai.ford@pawprint-demo.com",
+   "first": "Kai",
+   "last": "Ford",
+   "properties": {
+    "pet_1_name": "Olive",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2015-05-17",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_names": [
+     "Olive"
+    ],
+    "pet_types": [
+     "cat"
+    ],
+    "foods": [
+     "Indoor Cat Food"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67V5EY7HG20HEH76FRV8",
+   "email": "kate.moore@pawprint-demo.com",
+   "first": "Kate",
+   "last": "Moore",
+   "properties": {
+    "pet_1_name": "Daisy",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2020-01-28",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Murphy",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2024-02-24",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_3_name": "Coco",
+    "pet_3_type": "dog",
+    "pet_3_size": "small",
+    "pet_3_birthday": "2018-01-26",
+    "pet_3_food": "Small Breed Kibble",
+    "pet_names": [
+     "Daisy",
+     "Murphy",
+     "Coco"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VXW4XGRGDPM9555HKA",
+   "email": "kira.moore@pawprint-demo.com",
+   "first": "Kira",
+   "last": "Moore",
+   "properties": {
+    "pet_1_name": "Tucker",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2021-12-13",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Duke",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2015-01-10",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Rocky",
+    "pet_3_type": "dog",
+    "pet_3_size": "large",
+    "pet_3_birthday": "2021-06-08",
+    "pet_3_food": "Large Breed Kibble",
+    "pet_names": [
+     "Tucker",
+     "Duke",
+     "Rocky"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67X0P9SJW8S2BA5WRJNC",
+   "email": "lena.ellis@pawprint-demo.com",
+   "first": "Lena",
+   "last": "Ellis",
+   "properties": {
+    "pet_1_name": "Bear",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2018-10-22",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Coco",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2020-03-20",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Hazel",
+    "pet_3_type": "dog",
+    "pet_3_size": "small",
+    "pet_3_birthday": "2017-11-03",
+    "pet_3_food": "Small Breed Kibble",
+    "pet_names": [
+     "Bear",
+     "Coco",
+     "Hazel"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67ZSYRFZC0CXKX0NFCX9",
+   "email": "leo.brooks@pawprint-demo.com",
+   "first": "Leo",
+   "last": "Brooks",
+   "properties": {
+    "pet_1_name": "Penny",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-10-08",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Daisy",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2017-08-29",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Penny",
+     "Daisy"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67V90V30WAT1KV3J6FB8",
+   "email": "liam.tran@pawprint-demo.com",
+   "first": "Liam",
+   "last": "Tran",
+   "properties": {
+    "pet_1_name": "Scout",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2015-10-18",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Hazel",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2014-09-04",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Scout",
+     "Hazel"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "cat",
+     "dog"
+    ],
+    "foods": [
+     "Indoor Cat Food",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH680EFCZ72M5J1DX3YN3M",
+   "email": "lola.adler@pawprint-demo.com",
+   "first": "Lola",
+   "last": "Adler",
+   "properties": {
+    "pet_1_name": "Daisy",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2018-04-05",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_names": [
+     "Daisy"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67YG67PVJZWD343FPM2G",
+   "email": "luis.lopez@pawprint-demo.com",
+   "first": "Luis",
+   "last": "Lopez",
+   "properties": {
+    "pet_1_name": "Gus",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2019-12-05",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Tucker",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2019-07-10",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Gus",
+     "Tucker"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WSNWNGH1SHB8C3MSHJ",
+   "email": "marc.brooks@pawprint-demo.com",
+   "first": "Marc",
+   "last": "Brooks",
+   "properties": {
+    "pet_1_name": "Archie",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2019-06-10",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Maple",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2020-03-26",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Archie",
+     "Maple"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "cat",
+     "dog"
+    ],
+    "foods": [
+     "Indoor Cat Food",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WZG4VCC3B4F0GV9ZBN",
+   "email": "maya.adler@pawprint-demo.com",
+   "first": "Maya",
+   "last": "Adler",
+   "properties": {
+    "pet_1_name": "Bear",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2018-01-13",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_names": [
+     "Bear"
+    ],
+    "pet_types": [
+     "cat"
+    ],
+    "foods": [
+     "Indoor Cat Food"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TJ0G3RKE9SCK654Q4T",
+   "email": "mia.ortiz@pawprint-demo.com",
+   "first": "Mia",
+   "last": "Ortiz",
+   "properties": {
+    "pet_1_name": "Pepper",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2020-09-13",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Ziggy",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2016-05-27",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Pepper",
+     "Ziggy"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "cat",
+     "dog"
+    ],
+    "foods": [
+     "Indoor Cat Food",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67W9125KRN4E40SXJGGR",
+   "email": "nell.grant@pawprint-demo.com",
+   "first": "Nell",
+   "last": "Grant",
+   "properties": {
+    "pet_1_name": "Luna",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2018-02-20",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Duke",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2014-07-29",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Luna",
+     "Duke"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "cat",
+     "dog"
+    ],
+    "foods": [
+     "Indoor Cat Food",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VCGCB4FDDM8A13PSXH",
+   "email": "nico.jones@pawprint-demo.com",
+   "first": "Nico",
+   "last": "Jones",
+   "properties": {
+    "pet_1_name": "Milo",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2013-01-27",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Archie",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2018-08-15",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Milo",
+     "Archie"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VT0EWN03D3XPWTYCHM",
+   "email": "noah.hayes@pawprint-demo.com",
+   "first": "Noah",
+   "last": "Hayes",
+   "properties": {
+    "pet_1_name": "Hazel",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2021-10-04",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Penny",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2021-08-14",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Hazel",
+     "Penny"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TN4DXEX754FVDYGNF4",
+   "email": "nora.quinn@pawprint-demo.com",
+   "first": "Nora",
+   "last": "Quinn",
+   "properties": {
+    "pet_1_name": "Rocky",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2019-06-16",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Maple",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2020-05-28",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_3_name": "Luna",
+    "pet_3_type": "cat",
+    "pet_3_birthday": "2018-08-31",
+    "pet_3_food": "Indoor Cat Food",
+    "pet_names": [
+     "Rocky",
+     "Maple",
+     "Luna"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VE3SN0K7BZ2RFZ6NX3",
+   "email": "omar.lopez@pawprint-demo.com",
+   "first": "Omar",
+   "last": "Lopez",
+   "properties": {
+    "pet_1_name": "Willow",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2021-05-19",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Penny",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2020-04-04",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Willow",
+     "Penny"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TX494KXQP5HVCXX1DY",
+   "email": "owen.jones@pawprint-demo.com",
+   "first": "Owen",
+   "last": "Jones",
+   "properties": {
+    "pet_1_name": "Murphy",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2014-07-19",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Nala",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2014-03-05",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Murphy",
+     "Nala"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67X5SV8K41ZB70BQRPB8",
+   "email": "paul.tran@pawprint-demo.com",
+   "first": "Paul",
+   "last": "Tran",
+   "properties": {
+    "pet_1_name": "Tucker",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2018-03-20",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Bear",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2017-08-14",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Tucker",
+     "Bear"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VKTZTX9485FMSSJH6D",
+   "email": "priya.shah@pawprint-demo.com",
+   "first": "Priya",
+   "last": "Shah",
+   "properties": {
+    "pet_1_name": "Hazel",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2020-02-08",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Murphy",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2013-08-05",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Hazel",
+     "Murphy"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67VWXZHY12DGZ0TZ7FFW",
+   "email": "ravi.tran@pawprint-demo.com",
+   "first": "Ravi",
+   "last": "Tran",
+   "properties": {
+    "pet_1_name": "Rocky",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-01-28",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Hazel",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2019-02-21",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Rocky",
+     "Hazel"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WMET5P0NJXP9F3X0KC",
+   "email": "reid.reyes@pawprint-demo.com",
+   "first": "Reid",
+   "last": "Reyes",
+   "properties": {
+    "pet_1_name": "Penny",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2015-06-21",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Bear",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2014-10-12",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Penny",
+     "Bear"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WQZCWPAR5Q2AK7K4RG",
+   "email": "rosa.ito@pawprint-demo.com",
+   "first": "Rosa",
+   "last": "Ito",
+   "properties": {
+    "pet_1_name": "Hazel",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2021-02-25",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Nala",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2022-06-10",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Tucker",
+    "pet_3_type": "cat",
+    "pet_3_birthday": "2021-07-31",
+    "pet_3_food": "Indoor Cat Food",
+    "pet_names": [
+     "Hazel",
+     "Nala",
+     "Tucker"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WXPQ8BTJ9HXXDG79X3",
+   "email": "ruby.khan@pawprint-demo.com",
+   "first": "Ruby",
+   "last": "Khan",
+   "properties": {
+    "pet_1_name": "Hazel",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2021-04-14",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_names": [
+     "Hazel"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67XEYS2W2K1Q71CRGJTM",
+   "email": "seth.ford@pawprint-demo.com",
+   "first": "Seth",
+   "last": "Ford",
+   "properties": {
+    "pet_1_name": "Olive",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2020-04-04",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_names": [
+     "Olive"
+    ],
+    "pet_types": [
+     "cat"
+    ],
+    "foods": [
+     "Indoor Cat Food"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH682FM7767YKEN51TDE3R",
+   "email": "tate.park@pawprint-demo.com",
+   "first": "Tate",
+   "last": "Park",
+   "properties": {
+    "pet_1_name": "Zeus",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2020-08-02",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_names": [
+     "Zeus"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 1,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WZ980X7VEG72TKK1FN",
+   "email": "tess.moore@pawprint-demo.com",
+   "first": "Tess",
+   "last": "Moore",
+   "properties": {
+    "pet_1_name": "Zeus",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2019-11-19",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Hazel",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2017-12-17",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Juniper",
+    "pet_3_type": "cat",
+    "pet_3_birthday": "2022-03-16",
+    "pet_3_food": "Indoor Cat Food",
+    "pet_names": [
+     "Zeus",
+     "Hazel",
+     "Juniper"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67T6SKVRC68DJXC9ED9E",
+   "email": "theo.reyes@pawprint-demo.com",
+   "first": "Theo",
+   "last": "Reyes",
+   "properties": {
+    "pet_1_name": "Biscuit",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2020-11-12",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Hazel",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2016-09-30",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_names": [
+     "Biscuit",
+     "Hazel"
+    ],
+    "dog_sizes": [
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67TEJY88P24E4AYC4P9A",
+   "email": "uma.chen@pawprint-demo.com",
+   "first": "Uma",
+   "last": "Chen",
+   "properties": {
+    "pet_1_name": "Pepper",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2015-08-06",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Clover",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2022-08-23",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_names": [
+     "Pepper",
+     "Clover"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog",
+     "cat"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Indoor Cat Food"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67WAJ0SHJ9MKJBCDJ27R",
+   "email": "vera.ellis@pawprint-demo.com",
+   "first": "Vera",
+   "last": "Ellis",
+   "properties": {
+    "pet_1_name": "Clover",
+    "pet_1_type": "cat",
+    "pet_1_birthday": "2023-08-09",
+    "pet_1_food": "Indoor Cat Food",
+    "pet_2_name": "Juniper",
+    "pet_2_type": "cat",
+    "pet_2_birthday": "2023-12-07",
+    "pet_2_food": "Indoor Cat Food",
+    "pet_3_name": "Ollie",
+    "pet_3_type": "dog",
+    "pet_3_size": "small",
+    "pet_3_birthday": "2019-08-25",
+    "pet_3_food": "Small Breed Kibble",
+    "pet_names": [
+     "Clover",
+     "Juniper",
+     "Ollie"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "cat",
+     "dog"
+    ],
+    "foods": [
+     "Indoor Cat Food",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": false,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH67Y00AWM1VVQRXF9WD5S",
+   "email": "wes.jones@pawprint-demo.com",
+   "first": "Wes",
+   "last": "Jones",
+   "properties": {
+    "pet_1_name": "Daisy",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2016-11-09",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Tucker",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2016-12-09",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_names": [
+     "Daisy",
+     "Tucker"
+    ],
+    "dog_sizes": [
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble"
+    ],
+    "pet_count": 2,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH682G6TNQYY6XMZEYS7ST",
+   "email": "yuki.quinn@pawprint-demo.com",
+   "first": "Yuki",
+   "last": "Quinn",
+   "properties": {
+    "pet_1_name": "Bear",
+    "pet_1_type": "dog",
+    "pet_1_size": "large",
+    "pet_1_birthday": "2017-06-16",
+    "pet_1_food": "Large Breed Kibble",
+    "pet_2_name": "Luna",
+    "pet_2_type": "dog",
+    "pet_2_size": "large",
+    "pet_2_birthday": "2015-05-15",
+    "pet_2_food": "Large Breed Kibble",
+    "pet_3_name": "Duke",
+    "pet_3_type": "dog",
+    "pet_3_size": "small",
+    "pet_3_birthday": "2024-02-15",
+    "pet_3_food": "Small Breed Kibble",
+    "pet_names": [
+     "Bear",
+     "Luna",
+     "Duke"
+    ],
+    "dog_sizes": [
+     "large",
+     "small"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Large Breed Kibble",
+     "Small Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Bronze"
+   },
+   "lists": [
+    "TVtcsg",
+    "WkU8zn"
+   ]
+  },
+  {
+   "id": "01MAGH683BQA8W74Y62RV3ECA6",
+   "email": "zoe.ito@pawprint-demo.com",
+   "first": "Zoe",
+   "last": "Ito",
+   "properties": {
+    "pet_1_name": "Tucker",
+    "pet_1_type": "dog",
+    "pet_1_size": "small",
+    "pet_1_birthday": "2017-09-04",
+    "pet_1_food": "Small Breed Kibble",
+    "pet_2_name": "Rosie",
+    "pet_2_type": "dog",
+    "pet_2_size": "small",
+    "pet_2_birthday": "2023-02-06",
+    "pet_2_food": "Small Breed Kibble",
+    "pet_3_name": "Zeus",
+    "pet_3_type": "dog",
+    "pet_3_size": "large",
+    "pet_3_birthday": "2023-01-27",
+    "pet_3_food": "Large Breed Kibble",
+    "pet_names": [
+     "Tucker",
+     "Rosie",
+     "Zeus"
+    ],
+    "dog_sizes": [
+     "small",
+     "large"
+    ],
+    "pet_types": [
+     "dog"
+    ],
+    "foods": [
+     "Small Breed Kibble",
+     "Large Breed Kibble"
+    ],
+    "pet_count": 3,
+    "has_senior_pet": true,
+    "loyalty_tier": "Gold"
+   },
+   "lists": [
+    "WkU8zn"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "profileId": "01MAGH67TMQ6SKSQVTMBEASK0W",
+   "metricId": "WggSdY",
+   "date": "2026-12-20",
+   "properties": {
+    "Pet Name": "Luna"
+   }
+  },
+  {
+   "profileId": "01MAGH67XEYS2W2K1Q71CRGJTM",
+   "metricId": "UtQYHv",
+   "date": "2026-12-20",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67T6SKVRC68DJXC9ED9E",
+   "metricId": "WggSdY",
+   "date": "2026-12-20",
+   "properties": {
+    "Pet Name": "Hazel"
+   }
+  },
+  {
+   "profileId": "01MAGH67X3DPTZNSTHRK45PVEJ",
+   "metricId": "UtQYHv",
+   "date": "2026-12-20",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67WMET5P0NJXP9F3X0KC",
+   "metricId": "UtQYHv",
+   "date": "2026-12-20",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67X3DPTZNSTHRK45PVEJ",
+   "metricId": "WggSdY",
+   "date": "2026-12-19",
+   "properties": {
+    "Pet Name": "Juniper"
+   }
+  },
+  {
+   "profileId": "01MAGH67WMET5P0NJXP9F3X0KC",
+   "metricId": "WggSdY",
+   "date": "2026-12-19",
+   "properties": {
+    "Pet Name": "Penny"
+   }
+  },
+  {
+   "profileId": "01MAGH67WZ980X7VEG72TKK1FN",
+   "metricId": "UtQYHv",
+   "date": "2026-12-19",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WAJ0SHJ9MKJBCDJ27R",
+   "metricId": "UtQYHv",
+   "date": "2026-12-19",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TN4DXEX754FVDYGNF4",
+   "metricId": "UtQYHv",
+   "date": "2026-12-19",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGHNJ9J35Q2RQ0PG8ME0HPP",
+   "metricId": "UtQYHv",
+   "date": "2026-12-18",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VKTZTX9485FMSSJH6D",
+   "metricId": "UtQYHv",
+   "date": "2026-12-18",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WXPQ8BTJ9HXXDG79X3",
+   "metricId": "UtQYHv",
+   "date": "2026-12-18",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TYCTS43FHDRV91ZKWJ",
+   "metricId": "UtQYHv",
+   "date": "2026-12-18",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V90V30WAT1KV3J6FB8",
+   "metricId": "UtQYHv",
+   "date": "2026-12-17",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67TEJY88P24E4AYC4P9A",
+   "metricId": "UtQYHv",
+   "date": "2026-12-17",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WT9VS9G1VDFZ1TF123",
+   "metricId": "WggSdY",
+   "date": "2026-12-17",
+   "properties": {
+    "Pet Name": "Penny"
+   }
+  },
+  {
+   "profileId": "01MAGH67VD9ZDAVRHA3QKKJZ6P",
+   "metricId": "UtQYHv",
+   "date": "2026-12-17",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67TD8WSD7W2XSWZGZY1E",
+   "metricId": "UtQYHv",
+   "date": "2026-12-17",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67W9125KRN4E40SXJGGR",
+   "metricId": "UtQYHv",
+   "date": "2026-12-17",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67WT9VS9G1VDFZ1TF123",
+   "metricId": "UtQYHv",
+   "date": "2026-12-17",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V5NKPWM550QJ8MMMXW",
+   "metricId": "UtQYHv",
+   "date": "2026-12-16",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67MN6WJF42NQEZR11C7X",
+   "metricId": "UtQYHv",
+   "date": "2026-12-16",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67X0P9SJW8S2BA5WRJNC",
+   "metricId": "WggSdY",
+   "date": "2026-12-16",
+   "properties": {
+    "Pet Name": "Bear"
+   }
+  },
+  {
+   "profileId": "01MAGH67WMET5P0NJXP9F3X0KC",
+   "metricId": "UtQYHv",
+   "date": "2026-12-16",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH683BQA8W74Y62RV3ECA6",
+   "metricId": "UtQYHv",
+   "date": "2026-12-16",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGHNJ9J35Q2RQ0PG8ME0HPP",
+   "metricId": "WggSdY",
+   "date": "2026-12-15",
+   "properties": {
+    "Pet Name": "Max"
+   }
+  },
+  {
+   "profileId": "01MAGH67W9125KRN4E40SXJGGR",
+   "metricId": "UtQYHv",
+   "date": "2026-12-15",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TFHJ2HB17VZKF8NPJW",
+   "metricId": "UtQYHv",
+   "date": "2026-12-15",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WAJ0SHJ9MKJBCDJ27R",
+   "metricId": "UtQYHv",
+   "date": "2026-12-15",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67T6EHB96MNCDARQ037Y",
+   "metricId": "UtQYHv",
+   "date": "2026-12-15",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VW01FBQ0B9K84EKF1P",
+   "metricId": "UtQYHv",
+   "date": "2026-12-15",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67ZSYRFZC0CXKX0NFCX9",
+   "metricId": "WggSdY",
+   "date": "2026-12-15",
+   "properties": {
+    "Pet Name": "Daisy"
+   }
+  },
+  {
+   "profileId": "01MAGH67VCGCB4FDDM8A13PSXH",
+   "metricId": "WggSdY",
+   "date": "2026-12-14",
+   "properties": {
+    "Pet Name": "Milo"
+   }
+  },
+  {
+   "profileId": "01MAGH67ZSYRFZC0CXKX0NFCX9",
+   "metricId": "UtQYHv",
+   "date": "2026-12-14",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TGMMJ9HZF65X8BDPWA",
+   "metricId": "WggSdY",
+   "date": "2026-12-14",
+   "properties": {
+    "Pet Name": "Olive"
+   }
+  },
+  {
+   "profileId": "01MAGH682FM7767YKEN51TDE3R",
+   "metricId": "UtQYHv",
+   "date": "2026-12-14",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH682G6TNQYY6XMZEYS7ST",
+   "metricId": "WggSdY",
+   "date": "2026-12-14",
+   "properties": {
+    "Pet Name": "Bear"
+   }
+  },
+  {
+   "profileId": "01MAGH67TWNKJYY1JAJCTAKEFN",
+   "metricId": "UtQYHv",
+   "date": "2026-12-13",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WHAZDRKFGG4XZ3PQF6",
+   "metricId": "UtQYHv",
+   "date": "2026-12-13",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TFHJ2HB17VZKF8NPJW",
+   "metricId": "UtQYHv",
+   "date": "2026-12-13",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67X3DPTZNSTHRK45PVEJ",
+   "metricId": "UtQYHv",
+   "date": "2026-12-13",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V5EY7HG20HEH76FRV8",
+   "metricId": "UtQYHv",
+   "date": "2026-12-13",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67V68C9ZKN20QTA80W49",
+   "metricId": "UtQYHv",
+   "date": "2026-12-13",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGHNJ9J35Q2RQ0PG8ME0HPP",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TJ0G3RKE9SCK654Q4T",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67X5SV8K41ZB70BQRPB8",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67VX72J41JAMQTZ2BT4K",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V5EY7HG20HEH76FRV8",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TMQ6SKSQVTMBEASK0W",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V68C9ZKN20QTA80W49",
+   "metricId": "UtQYHv",
+   "date": "2026-12-12",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67X0P9SJW8S2BA5WRJNC",
+   "metricId": "UtQYHv",
+   "date": "2026-12-11",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH682G6TNQYY6XMZEYS7ST",
+   "metricId": "WggSdY",
+   "date": "2026-12-11",
+   "properties": {
+    "Pet Name": "Luna"
+   }
+  },
+  {
+   "profileId": "01MAGH67TFKH3PFFPSV5XCDMX4",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67Y2QZF9JFPPDX1F0V5S",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TX494KXQP5HVCXX1DY",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VWXZHY12DGZ0TZ7FFW",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WSNWNGH1SHB8C3MSHJ",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67VT0EWN03D3XPWTYCHM",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH6838RAT6E6Z4P50T1C80",
+   "metricId": "UtQYHv",
+   "date": "2026-12-10",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67WT3QACJZPN4QJHAMM7",
+   "metricId": "UtQYHv",
+   "date": "2026-12-09",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67XB9AS0Z6BHYKBPC3RA",
+   "metricId": "WggSdY",
+   "date": "2026-12-09",
+   "properties": {
+    "Pet Name": "Gus"
+   }
+  },
+  {
+   "profileId": "01MAGH67VE3SN0K7BZ2RFZ6NX3",
+   "metricId": "UtQYHv",
+   "date": "2026-12-09",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WZ492QAE5B2626RBWA",
+   "metricId": "UtQYHv",
+   "date": "2026-12-09",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67T6EHB96MNCDARQ037Y",
+   "metricId": "WggSdY",
+   "date": "2026-12-09",
+   "properties": {
+    "Pet Name": "Tucker"
+   }
+  },
+  {
+   "profileId": "01MAGH67ZSYRFZC0CXKX0NFCX9",
+   "metricId": "UtQYHv",
+   "date": "2026-12-09",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WN9DKDRF41FRPVWPF8",
+   "metricId": "UtQYHv",
+   "date": "2026-12-08",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WQZCWPAR5Q2AK7K4RG",
+   "metricId": "UtQYHv",
+   "date": "2026-12-07",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TD8WSD7W2XSWZGZY1E",
+   "metricId": "WggSdY",
+   "date": "2026-12-07",
+   "properties": {
+    "Pet Name": "Pepper"
+   }
+  },
+  {
+   "profileId": "01MAGH67TD8WSD7W2XSWZGZY1E",
+   "metricId": "WggSdY",
+   "date": "2026-12-06",
+   "properties": {
+    "Pet Name": "Archie"
+   }
+  },
+  {
+   "profileId": "01MAGH67VKTZTX9485FMSSJH6D",
+   "metricId": "UtQYHv",
+   "date": "2026-12-06",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67Y2QZF9JFPPDX1F0V5S",
+   "metricId": "UtQYHv",
+   "date": "2026-12-06",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67V4EADC42KXX58YBF46",
+   "metricId": "UtQYHv",
+   "date": "2026-12-06",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67VX72J41JAMQTZ2BT4K",
+   "metricId": "UtQYHv",
+   "date": "2026-12-06",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VXW4XGRGDPM9555HKA",
+   "metricId": "UtQYHv",
+   "date": "2026-12-06",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V5NKPWM550QJ8MMMXW",
+   "metricId": "WggSdY",
+   "date": "2026-12-05",
+   "properties": {
+    "Pet Name": "Ziggy"
+   }
+  },
+  {
+   "profileId": "01MAGH67XB9AS0Z6BHYKBPC3RA",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VE3SN0K7BZ2RFZ6NX3",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WSNWNGH1SHB8C3MSHJ",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67X0P9SJW8S2BA5WRJNC",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TD8WSD7W2XSWZGZY1E",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WT9VS9G1VDFZ1TF123",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WQZCWPAR5Q2AK7K4RG",
+   "metricId": "UtQYHv",
+   "date": "2026-12-05",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67TMQ6SKSQVTMBEASK0W",
+   "metricId": "WggSdY",
+   "date": "2026-12-05",
+   "properties": {
+    "Pet Name": "Finnegan"
+   }
+  },
+  {
+   "profileId": "01MAGH67X3DPTZNSTHRK45PVEJ",
+   "metricId": "UtQYHv",
+   "date": "2026-12-04",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67V90V30WAT1KV3J6FB8",
+   "metricId": "WggSdY",
+   "date": "2026-12-03",
+   "properties": {
+    "Pet Name": "Hazel"
+   }
+  },
+  {
+   "profileId": "01MAGH67W5KD00YX0XMEMY7D62",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TJ0G3RKE9SCK654Q4T",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH683BQA8W74Y62RV3ECA6",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67Y00AWM1VVQRXF9WD5S",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VXW4XGRGDPM9555HKA",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WZG4VCC3B4F0GV9ZBN",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH682G6TNQYY6XMZEYS7ST",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67W5KD00YX0XMEMY7D62",
+   "metricId": "UtQYHv",
+   "date": "2026-12-03",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67VCGCB4FDDM8A13PSXH",
+   "metricId": "UtQYHv",
+   "date": "2026-12-02",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VT0EWN03D3XPWTYCHM",
+   "metricId": "UtQYHv",
+   "date": "2026-12-02",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WZ980X7VEG72TKK1FN",
+   "metricId": "UtQYHv",
+   "date": "2026-12-01",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH682G6TNQYY6XMZEYS7ST",
+   "metricId": "UtQYHv",
+   "date": "2026-12-01",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH682T4KDA9Z3MHWQX66E1",
+   "metricId": "UtQYHv",
+   "date": "2026-12-01",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67YG67PVJZWD343FPM2G",
+   "metricId": "UtQYHv",
+   "date": "2026-12-01",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67VCGCB4FDDM8A13PSXH",
+   "metricId": "UtQYHv",
+   "date": "2026-11-30",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TXC983D7PRQ0795H72",
+   "metricId": "UtQYHv",
+   "date": "2026-11-30",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67V90V30WAT1KV3J6FB8",
+   "metricId": "UtQYHv",
+   "date": "2026-11-30",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67WT3QACJZPN4QJHAMM7",
+   "metricId": "UtQYHv",
+   "date": "2026-11-29",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TEJY88P24E4AYC4P9A",
+   "metricId": "UtQYHv",
+   "date": "2026-11-28",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67WZ492QAE5B2626RBWA",
+   "metricId": "UtQYHv",
+   "date": "2026-11-28",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH6819NY87Y3G9D1PXMXH9",
+   "metricId": "UtQYHv",
+   "date": "2026-11-28",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TN4DXEX754FVDYGNF4",
+   "metricId": "UtQYHv",
+   "date": "2026-11-27",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67VWXZHY12DGZ0TZ7FFW",
+   "metricId": "UtQYHv",
+   "date": "2026-11-27",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TYCTS43FHDRV91ZKWJ",
+   "metricId": "UtQYHv",
+   "date": "2026-11-27",
+   "properties": {
+    "Item": "Indoor Cat Food"
+   }
+  },
+  {
+   "profileId": "01MAGH67TGMMJ9HZF65X8BDPWA",
+   "metricId": "UtQYHv",
+   "date": "2026-11-27",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67X5SV8K41ZB70BQRPB8",
+   "metricId": "UtQYHv",
+   "date": "2026-11-25",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67XB9AS0Z6BHYKBPC3RA",
+   "metricId": "UtQYHv",
+   "date": "2026-11-25",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67T6SKVRC68DJXC9ED9E",
+   "metricId": "UtQYHv",
+   "date": "2026-11-25",
+   "properties": {
+    "Item": "Large Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH67TWNKJYY1JAJCTAKEFN",
+   "metricId": "UtQYHv",
+   "date": "2026-11-25",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  },
+  {
+   "profileId": "01MAGH680EFCZ72M5J1DX3YN3M",
+   "metricId": "UtQYHv",
+   "date": "2026-11-25",
+   "properties": {
+    "Item": "Small Breed Kibble"
+   }
+  }
+ ]
+}

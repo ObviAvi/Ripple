@@ -1,0 +1,48 @@
+{
+ "bikes": {
+  "I sold my road bike last weekend.": {
+   "status": "clear",
+   "goneSlots": [
+    "bike_1_"
+   ],
+   "summary": "Domane is no longer a current bike.",
+   "question": null
+  },
+  "My Domane is in the shop for a new chain.": {
+   "status": "no_change",
+   "goneSlots": [],
+   "summary": "The Domane remains a current bike.",
+   "question": null
+  }
+ },
+ "pawprint": {
+  "Max passed away last week.": {
+   "status": "clear",
+   "goneSlots": [
+    "pet_1_"
+   ],
+   "summary": "Max is no longer a current pet.",
+   "question": null
+  },
+  "Bella lives with my sister now.": {
+   "status": "clear",
+   "goneSlots": [
+    "pet_2_"
+   ],
+   "summary": "Bella is no longer a current pet.",
+   "question": null
+  },
+  "We lost one of them last month.": {
+   "status": "unclear",
+   "goneSlots": [],
+   "summary": "One pet may no longer be current, but it is unclear which one.",
+   "question": "I’m so sorry for your loss. Was it Max or Bella?"
+  },
+  "Max is off his food this week.": {
+   "status": "no_change",
+   "goneSlots": [],
+   "summary": "Max remains a current pet.",
+   "question": null
+  }
+ }
+}
