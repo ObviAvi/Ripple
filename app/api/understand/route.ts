@@ -6,7 +6,7 @@ export async function POST(req: Request) {
   try {
     const [{ store }, customer] = await Promise.all([getStore(storeId), getCustomer(storeId)]);
     const understanding = await readMessage(storeId, message.trim().slice(0, 1000), customer);
-    if (!understanding) return Response.json({ error: 'Without an OpenAI key, Ripple only knows the example messages. Pick one below, or add a key to .env.' }, { status: 422 });
+    if (!understanding) return Response.json({ error: 'This demo has no AI key, so it only knows the example messages. Pick one of those, or run Ripple with your own key to try any message.' }, { status: 422 });
     const plan = understanding.status === 'clear' ? await planFor(storeId, customer, understanding.goneSlots) : null;
     const reaches = new Set(plan?.before.map((s) => s.from.id));
     const untouched = plan ? [
