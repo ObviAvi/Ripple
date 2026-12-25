@@ -2,7 +2,7 @@
 
 **When a fact about a customer stops being true, Ripple finds everything in Klaviyo that still depends on it, and fixes it.**
 
-**[Watch the demo video (3:46)](https://ripple-klaviyo.vercel.app/ripple-demo.mp4)**
+**[Watch the demo video (3:41)](https://ripple-klaviyo.vercel.app/ripple-demo.mp4)**
 
 **[Try it live](https://ripple-klaviyo.vercel.app)** with no sign-up or keys. Pick "Max passed away last week." and follow it through.
 
