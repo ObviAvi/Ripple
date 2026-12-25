@@ -2,9 +2,11 @@
 
 **When a fact about a customer stops being true, Ripple finds everything in Klaviyo that still depends on it, and fixes it.**
 
-![The map: 21 places that depend on Max](docs/map.png)
+**[Watch the demo video (3:46)](https://ripple-klaviyo.vercel.app/ripple-demo.mp4)**
 
-[Watch the demo video (3:46)](ripple-demo.mp4)
+**[Try it live](https://ripple-klaviyo.vercel.app)** with no sign-up or keys. Pick "Max passed away last week." and follow it through.
+
+![The map: 21 places that depend on Max](docs/map.png)
 
 ## How it meets the judging criteria
 
@@ -13,7 +15,7 @@
 | **Creativity** | Marketing tools help stores learn facts about customers. Ripple handles the moment a fact stops being true, and finds what depends on it even when the name never appears. Searching for "Max" finds 5 of the 21 places. | [The map](docs/map.png), [the dependency check](lib/plan.ts#L24) |
 | **Use of Klaviyo** | Ripple reads profiles, lists, segments, flows, campaigns, templates and events. It writes the fix back to profiles, lists and flow email filters, and logs an event. | [Before and after in Klaviyo](#what-it-changes-in-klaviyo), [the API calls](lib/apply.ts) |
 | **Technical execution** | AI does the reading. Ordinary code decides what to change, so the same reading always gives the same plan. It was tested on 60 customers against an answer key it never sees. | [Results](#does-it-work), [engine](lib/plan.ts#L75), [tests](test/ripple.test.ts), [answer key](test/answer-key.ts) |
-| **Impact and completeness** | It works from message to undo in a Klaviyo test account. In the test, 243 wrong emails became 0, and 359 of 365 good ones still went out. | [Run it with no keys](#run-it), [who has this problem](#who-has-this-problem-and-what-it-costs), [what's simplified](#whats-simplified) |
+| **Impact and completeness** | It works from message to undo in a Klaviyo test account. In the test, 243 wrong emails became 0, and 359 of 365 good ones still went out. | [Try it live](https://ripple-klaviyo.vercel.app), [who has this problem](#who-has-this-problem-and-what-it-costs), [what's simplified](#whats-simplified) |
 
 ## The problem
 
@@ -27,10 +29,10 @@ The same thing happens when someone sells a bike, moves out of a house with a ga
 
 ## Who has this problem, and what it costs
 
-Any Klaviyo store that saves facts about its customers and builds emails on them: pets, bikes, homes, sizes, subscriptions. The person who hears the news is usually in support. The person who can fix the emails is in marketing. Neither can see everything that depends on one fact.
+Any Klaviyo store that saves facts about its customers and builds emails on them: pets, bikes, homes, sizes, subscriptions. Often the person who hears the news works in support, and the person who can change the emails works in marketing. Klaviyo doesn't show either of them everything that depends on one fact.
 
 - **Pet brands know it's a problem.** An agency that builds Klaviyo emails for them calls a pet's death ["the moment where a lot of pet brands get it badly wrong"](https://emailscales.com/guides/pet-food-subscription-marketing). Its advice is manual: exclude the customer from every relevant flow and campaign, then watch a test profile for 60 days.
-- **Klaviyo users ask how to fix it.** In a [Klaviyo Community thread](https://community.klaviyo.com/marketing-30/how-to-remove-a-person-from-a-flow-3756) with over 2,800 views, a store owner asks how to take one person out of a flow. The accepted answer is to mark the profile by hand and add a filter to the flow. Ripple automates that same method.
+- **Klaviyo users ask how to fix it.** In a [Klaviyo Community thread](https://community.klaviyo.com/marketing-30/how-to-remove-a-person-from-a-flow-3756) with over 2,800 views, a seller asks how to take one person out of a flow. One method in the accepted answer is to mark the profile by hand and add a filter to the flow. Ripple automates that method.
 - **Wrong emails lose subscribers.** In a [2026 survey of 1,000 UK consumers](https://www.optimizely.com/company/press/uk-survey-irrelevant-marketing), 35% said a poor or irrelevant experience makes them more likely to unsubscribe.
 
 This is what each choice costs for Sam over the next 90 days:
@@ -83,7 +85,7 @@ npm install
 npm run demo
 ```
 
-Open http://localhost:3000 and pick an example message. This demo mode uses a saved copy of a real Klaviyo account filled with made-up data, plus saved AI answers for the example messages. The tracing and the 90-day comparison run for real.
+Open http://localhost:3000 and pick an example message. The [live demo](https://ripple-klaviyo.vercel.app) is this same mode. It uses a saved copy of a real Klaviyo account filled with made-up data, plus saved AI answers for the example messages. The tracing and the 90-day comparison run for real.
 
 ```
 npm test            # the engine
@@ -166,5 +168,5 @@ Ripple saves one neutral sentence, such as "Max is no longer a current pet." It 
 - **Photos:** made with OpenAI `gpt-image-2.6-sunburst`. The dogs, bikes and other photos in the app and video aren't real.
 - **Building it:** written with Claude Code.
 - **Third-party:** Next.js, React, TypeScript, and the Host Grotesk font (SIL Open Font License).
-- **Demo video:** made in HTML and rendered with my own animation tool. Music: "New Growth" track by Bigvegie (freesound.org/s/572449, CC0). The video also shows two planned features that aren't in the app yet: one-click connect, and reading messages straight from a support inbox. Today you add an API key and paste the message. The section with the real app uses real screenshots of the app and the Klaviyo test account, cropped and highlighted so they're easier to read.
+- **Demo video:** made in HTML and rendered with my own animation tool. Music: "New Growth" track by Bigvegie (freesound.org/s/572449, CC0). The video also shows two planned features that aren't in the app yet: one-click connect, and reading messages straight from a support inbox. Today you add an API key and paste the message. The section with the real app uses real screenshots of the app and the Klaviyo test account, cropped and highlighted so they're easier to read. The Klaviyo name, logo and colors belong to Klaviyo. This is an independent hackathon project.
 - **Data:** every store, customer and order is made up.
