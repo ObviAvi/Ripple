@@ -13,7 +13,7 @@
 | **Creativity** | Marketing tools help stores learn facts about customers. Ripple handles the moment a fact stops being true, and finds what depends on it even when the name never appears. Searching for "Max" finds 5 of the 21 places. | [The map](docs/map.png), [the dependency check](lib/plan.ts#L24) |
 | **Use of Klaviyo** | Ripple reads profiles, lists, segments, flows, campaigns, templates and events. It writes the fix back to profiles, lists and flow email filters, and logs an event. | [Before and after in Klaviyo](#what-it-changes-in-klaviyo), [the API calls](lib/apply.ts) |
 | **Technical execution** | AI does the reading. Ordinary code decides what to change, so the same reading always gives the same plan. It was tested on 60 customers against an answer key it never sees. | [Results](#does-it-work), [engine](lib/plan.ts#L75), [tests](test/ripple.test.ts), [answer key](test/answer-key.ts) |
-| **Impact and completeness** | It works from message to undo in a Klaviyo test account. In the test, 243 wrong emails became 0, and 359 of 365 good ones still went out. | [Run it with no keys](#run-it), [who it helps](#who-it-helps), [what's simplified](#whats-simplified) |
+| **Impact and completeness** | It works from message to undo in a Klaviyo test account. In the test, 243 wrong emails became 0, and 359 of 365 good ones still went out. | [Run it with no keys](#run-it), [who has this problem](#who-has-this-problem-and-what-it-costs), [what's simplified](#whats-simplified) |
 
 ## The problem
 
@@ -24,6 +24,26 @@ Someone can delete Max's name. But Sam is also in the "Large dog owners" segment
 The usual ways out are both bad. Searching for "Max" misses most of it. Unsubscribing Sam also ends every email about Bella.
 
 The same thing happens when someone sells a bike, moves out of a house with a garden, or finishes a remodel. Klaviyo is very good at remembering facts. Ripple handles the moment they stop being true.
+
+## Who has this problem, and what it costs
+
+Any Klaviyo store that saves facts about its customers and builds emails on them: pets, bikes, homes, sizes, subscriptions. The person who hears the news is usually in support. The person who can fix the emails is in marketing. Neither can see everything that depends on one fact.
+
+- **Pet brands know it's a problem.** An agency that builds Klaviyo emails for them calls a pet's death ["the moment where a lot of pet brands get it badly wrong"](https://emailscales.com/guides/pet-food-subscription-marketing). Its advice is manual: exclude the customer from every relevant flow and campaign, then watch a test profile for 60 days.
+- **Klaviyo users ask how to fix it.** In a [Klaviyo Community thread](https://community.klaviyo.com/marketing-30/how-to-remove-a-person-from-a-flow-3756) with over 2,800 views, a store owner asks how to take one person out of a flow. The accepted answer is to mark the profile by hand and add a filter to the flow. Ripple automates that same method.
+- **Wrong emails lose subscribers.** In a [2026 survey of 1,000 UK consumers](https://www.optimizely.com/company/press/uk-survey-irrelevant-marketing), 35% said a poor or irrelevant experience makes them more likely to unsubscribe.
+
+This is what each choice costs for Sam over the next 90 days:
+
+| | Emails about Max | Good emails Sam still gets, of 7 |
+|---|---|---|
+| Do nothing | 9 | 6 |
+| Unsubscribe Sam | 0 | 0 |
+| **Ripple** | **0** | **7** |
+
+By hand, someone would have to check 21 places, and only 5 of them mention Max.
+
+A new store needs one AI read of its setup and no new code, as long as it uses [the filters and triggers Ripple supports](#whats-simplified). The bike shop in the app works that way. I haven't tried Ripple with a real store yet, so that is the next step.
 
 ## What it does
 
@@ -53,14 +73,6 @@ These are screenshots from the Klaviyo test account, before and after approving 
 **A record.** A "Ripple Update" event on Sam's profile says what changed, without the reason.
 
 ![The Ripple Update event](docs/klaviyo-event.png)
-
-## Who it helps
-
-- **The customer** stops getting reminders of something they lost, sold or left behind, and keeps the emails that still fit.
-- **The support team** can act on what a customer tells them, without knowing how every flow and segment is built.
-- **The marketing team** keeps the subscriber. Today the safe choice is to unsubscribe them from everything. In the test below, that loses all 365 good emails. Ripple loses 6.
-
-It fits any store that saves facts about its customers, such as pets, bikes, homes, sizes or subscriptions. A new store needs one AI read of its setup and no new code, as long as it uses [the filters and triggers Ripple supports](#whats-simplified). The bike shop in the app works that way.
 
 ## Run it
 
